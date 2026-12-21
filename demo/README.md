@@ -1,6 +1,17 @@
-# Interactive Demo
+# Interactive demos
 
-Static, self-contained walkthrough of Deep Research + Hermes output. No backend, no API keys, no tracking.
+Static, self-contained walkthroughs. No backend, no API keys, no tracking.
+
+| Walkthrough | Path | GTM motion |
+|---|---|---|
+| Deep Research + Hermes | [`/demo/`](./index.html) | Research + outbound |
+| Signal list building | [`/case-studies/#cs-02`](../case-studies/index.html#cs-02) | Lists |
+| Slack agents | [`/demo/slack-assistant/`](./slack-assistant/index.html) | Slack |
+| Lead routing | [`/demo/lead-routing/`](./lead-routing/index.html) | Routing |
+| Salesforce + HubSpot | [`/demo/crm/`](./crm/index.html) | CRM |
+| Reporting automation | [`/demo/closed-lost/`](./closed-lost/index.html) | Reporting |
+| BDR/SDR call prep | [`/demo/call-prep/`](./call-prep/index.html) | Call setup |
+| SE request routing | [`/demo/se-request/`](./se-request/index.html) | SE coverage |
 
 ## View it
 

@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>if (location.hostname.endsWith('.workers.dev')) location.replace('https://josephdeville.com' + location.pathname + location.search + location.hash);</script>
+<title>SE request routing · Joseph DeVille</title>
+<meta name="description" content="Walkthrough of a Slack-native SE request gate: qualify the opportunity, suggest load-aware coverage, and stamp CRM only after a human assigns.">
+<link rel="canonical" href="https://josephdeville.com/demo/se-request/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://josephdeville.com/demo/se-request/">
+<meta property="og:title" content="SE request routing · Joseph DeVille">
+<meta property="og:description" content="Walkthrough of a Slack-native SE request gate: qualify the opportunity, suggest load-aware coverage, and stamp CRM only after a human assigns.">
+<meta property="og:image" content="https://josephdeville.com/assets/hermes.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #EF9648;
+    --teal: #33B7A8;
+    --blue: #6ea8ff;
+    --bg: #07080c;
+    --card: #12151d;
+    --border: rgba(255,255,255,.10);
+    --text: #f4f1ea;
+    --muted: rgba(244,241,234,.55);
+    --fg: #f4f1ea;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .glow {
+    pointer-events: none;
+    position: fixed;
+    inset: -10% 0 auto;
+    height: 50vh;
+    background:
+      radial-gradient(55% 80% at 50% 0%, rgba(124, 58, 237, .28), transparent 70%),
+      radial-gradient(40% 50% at 85% 8%, rgba(239, 150, 72, .14), transparent 60%);
+    z-index: 0;
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 48px;
+    background: rgba(7,8,12,.70);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand img {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,.2);
+  }
+  .site-nav { display: flex; align-items: center; gap: 28px; font-size: 14px; }
+  .site-nav a { color: rgba(255,255,255,.7); text-decoration: none; }
+  .site-nav a:hover, .site-nav a.current { color: #fff; }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background: var(--fg);
+    color: #171717;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: #fff; }
+  @media (max-width: 768px) {
+    .site-header { padding: 20px 24px; }
+    .site-nav { display: none; }
+  }
+  .wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 48px 24px 80px; }
+  .page-kicker {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    margin-bottom: 12px;
+  }
+  .page-title {
+    margin: 0 0 12px;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 200;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  .page-sub { color: var(--muted); font-size: 15px; font-weight: 300; margin-bottom: 28px; }
+  .intro {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 18px 22px;
+    border-radius: 16px;
+    margin-bottom: 28px;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--muted);
+  }
+  .intro strong { color: var(--text); font-weight: 500; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab {
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    cursor: pointer;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .tab:hover { border-color: rgba(255,255,255,.25); color: var(--text); }
+  .tab.active {
+    background: var(--fg);
+    color: #171717;
+    border-color: var(--fg);
+  }
+  .step { display: none; }
+  .step.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  .muted { color: var(--muted); font-weight: 300; font-size: 14px; }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 4px; }
+  .field .value { font-size: 14px; }
+  .gate { display: flex; justify-content: space-between; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 14px; }
+  .gate:last-child { border-bottom: 0; }
+  .pass { color: var(--teal); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .fail { color: var(--orange); font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+  .se {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .se:last-child { border-bottom: 0; }
+  .se .name { font-weight: 500; }
+  .se .load { font-size: 13px; color: var(--muted); font-weight: 300; }
+  .suggested {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--teal);
+    border: 1px solid rgba(51,183,168,.4);
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .assign {
+    font-family: inherit;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    border-radius: 999px;
+    padding: 8px 14px;
+    cursor: pointer;
+    font-size: 13px;
+  }
+  .assign:hover { border-color: rgba(255,255,255,.35); }
+  .assign[disabled] { opacity: .45; cursor: default; }
+  .assign.primary { background: var(--fg); color: #171717; border-color: var(--fg); }
+  .result {
+    display: none;
+    margin-top: 16px;
+    padding: 14px 16px;
+    background: var(--card);
+    border: 1px solid rgba(51,183,168,.4);
+    border-radius: 16px;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--muted);
+  }
+  .result.visible { display: block; }
+  .result strong { color: var(--teal); font-weight: 500; }
+  .page-footer {
+    margin-top: 48px;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: rgba(255,255,255,.45);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .page-footer a { color: rgba(255,255,255,.7); text-decoration: none; }
+  .page-footer a:hover { color: #fff; }
+  .other-demos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+  .other-demos a {
+    font-size: 12px;
+    color: rgba(255,255,255,.7);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+  }
+  .other-demos a:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/assets/joseph-deville.jpg" alt="Joseph DeVille"><span>Joseph DeVille</span></a>
+  <nav class="site-nav">
+    <a href="/#work">Work</a>
+    <a href="/#architecture">Architecture</a>
+    <a href="/#experience">Experience</a>
+    <a href="/case-studies/">Case studies</a>
+    <a class="current" href="/demo/">Demo</a>
+    <a href="/#about">About</a>
+  </nav>
+  <a class="nav-cta" href="/JosephDeville-Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+</header>
+<div class="wrap">
+  <div class="page-kicker">Interactive walkthrough · Cortex production pattern</div>
+  <h1 class="page-title">SE request routing</h1>
+  <p class="page-sub">Slack slash command to a qualified, load-aware assignment. CRM is stamped only after a human clicks Assign. Synthetic opportunity. Built by Joseph DeVille.</p>
+
+  <div class="other-demos">
+    <a href="/demo/">Hermes</a>
+    <a href="/demo/lead-routing/">Lead routing</a>
+    <a href="/demo/crm/">Salesforce + HubSpot</a>
+    <a href="/demo/call-prep/">Call prep</a>
+    <a href="/demo/se-request/">SE request</a>
+    <a href="/demo/closed-lost/">Closed-lost</a>
+    <a href="/demo/slack-assistant/">Slack assistant</a>
+  </div>
+
+  <div class="intro">
+    <p><strong>What it is.</strong> A Slack-native “request an SE” gate shipped for a GTM org that was matching sales engineers to deals by hand.</p>
+    <p style="margin-top:10px"><strong>What it does.</strong> An AE opens a modal, the backend resolves the Salesforce opportunity, checks qualification fields, reads live POV load, and posts signed Assign links. Clicking a link writes the SE onto the opportunity. Suggestion is never auto-assign.</p>
+    <p style="margin-top:10px"><strong>This page.</strong> Static sample of that flow. No live Slack, no live CRM.</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="SE request steps">
+    <button type="button" class="tab active" data-target="s1">1 · Intake</button>
+    <button type="button" class="tab" data-target="s2">2 · Qualify</button>
+    <button type="button" class="tab" data-target="s3">3 · Load</button>
+    <button type="button" class="tab" data-target="s4">4 · Assign</button>
+  </div>
+
+  <div class="step active" id="s1">
+    <div class="card">
+      <div class="section-label">Slash command · /request-se</div>
+      <p class="muted" style="margin-top:0">AE Maya Chen runs the command in Slack. A modal collects the opportunity, use case, and requested date.</p>
+      <div class="row">
+        <div>
+          <div class="field"><label>Opportunity</label><div class="value">Northwind Payments — Enterprise POV</div></div>
+          <div class="field"><label>Use case</label><div class="value">Pre-demo architecture review for data-residency controls</div></div>
+        </div>
+        <div>
+          <div class="field"><label>Requested date</label><div class="value">Thu 18 Dec · 2:00 PM CT</div></div>
+          <div class="field"><label>Requested by</label><div class="value">maya.chen · AE, Mid-Market</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" id="s2">
+    <div class="card">
+      <div class="section-label">Qualification gate</div>
+      <p class="muted" style="margin-top:0">The backend resolves one Salesforce opportunity. Zero or many matches DM the AE to resubmit. Missing gates bounce the request instead of burning SE time.</p>
+      <div class="gate"><span>Opportunity match</span><span class="pass">1 record</span></div>
+      <div class="gate"><span>Metrics on the opp</span><span class="pass">Present</span></div>
+      <div class="gate"><span>Decision criteria</span><span class="pass">Present</span></div>
+      <div class="gate"><span>Champion named</span><span class="pass">Present</span></div>
+    </div>
+  </div>
+
+  <div class="step" id="s3">
+    <div class="card">
+      <div class="section-label">Live POV load</div>
+      <p class="muted" style="margin-top:0">Count of each SE’s active and planning POVs. Tie-break is round-robin by ISO week. Routing is a suggestion, not a write.</p>
+      <div class="se">
+        <div><div class="name">Alex Rivera</div><div class="load">3 active POVs</div></div>
+      </div>
+      <div class="se">
+        <div><div class="name">Priya Shah</div><div class="load">1 active POV · lightest this week</div></div>
+        <span class="suggested">Suggested</span>
+      </div>
+      <div class="se">
+        <div><div class="name">Jordan Blake</div><div class="load">2 active POVs</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step" id="s4">
+    <div class="card">
+      <div class="section-label">#se-requests · signed assign links</div>
+      <p class="muted" style="margin-top:0">RevOps bot posts to the channel. An SE is written to Salesforce only when someone clicks Assign. A second click reports the existing assignment.</p>
+      <div class="se">
+        <div>
+          <div class="name">Assign Priya Shah</div>
+          <div class="load">Suggested · 1 active POV</div>
+        </div>
+        <button type="button" class="assign primary" data-se="Priya Shah">Assign Priya</button>
+      </div>
+      <div class="se">
+        <div>
+          <div class="name">Assign Alex Rivera</div>
+          <div class="load">3 active POVs</div>
+        </div>
+        <button type="button" class="assign" data-se="Alex Rivera">Assign Alex</button>
+      </div>
+      <div class="se">
+        <div>
+          <div class="name">Assign Jordan Blake</div>
+          <div class="load">2 active POVs</div>
+        </div>
+        <button type="button" class="assign" data-se="Jordan Blake">Assign Jordan</button>
+      </div>
+      <div class="result" id="assign-result"></div>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <div>Joseph DeVille · Houston, TX</div>
+    <div>
+      <a href="/demo/">Hermes</a> ·
+      <a href="/demo/closed-lost/">Closed-lost</a> ·
+      <a href="/demo/slack-assistant/">Slack assistant</a> ·
+      <a href="/#work">Work</a>
+    </div>
+  </div>
+</div>
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const steps = document.querySelectorAll('.step');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.classList.remove('active'));
+      steps.forEach((s) => s.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+
+  let assigned = null;
+  const result = document.getElementById('assign-result');
+  document.querySelectorAll('.assign').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const name = btn.getAttribute('data-se');
+      if (assigned) {
+        result.innerHTML = '<strong>Already assigned.</strong> Opportunity still owned by ' + assigned + '. Second click is idempotent; CRM is not rewritten.';
+        result.classList.add('visible');
+        return;
+      }
+      assigned = name;
+      result.innerHTML = '<strong>Assigned to ' + name + '.</strong> Sales engineer field stamped on the opportunity. Channel posts the resolution. AE Maya Chen is DM’d.';
+      result.classList.add('visible');
+      document.querySelectorAll('.assign').forEach((b) => { b.disabled = b !== btn; });
+    });
+  });
+</script>
+</body>
+</html>
