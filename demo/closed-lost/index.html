@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>if (location.hostname.endsWith('.workers.dev')) location.replace('https://josephdeville.com' + location.pathname + location.search + location.hash);</script>
+<title>Closed-lost analysis · Joseph DeVille</title>
+<meta name="description" content="Walkthrough of a Trigger.dev closed-lost analyzer: Gong transcripts plus Claude forensic categories versus the CRM lost reason.">
+<link rel="canonical" href="https://josephdeville.com/demo/closed-lost/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://josephdeville.com/demo/closed-lost/">
+<meta property="og:title" content="Closed-lost analysis · Joseph DeVille">
+<meta property="og:description" content="Walkthrough of a Trigger.dev closed-lost analyzer: Gong transcripts plus Claude forensic categories versus the CRM lost reason.">
+<meta property="og:image" content="https://josephdeville.com/assets/forecast.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/assets/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --orange: #EF9648;
+    --teal: #33B7A8;
+    --blue: #6ea8ff;
+    --bg: #07080c;
+    --card: #12151d;
+    --border: rgba(255,255,255,.10);
+    --text: #f4f1ea;
+    --muted: rgba(244,241,234,.55);
+    --fg: #f4f1ea;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    font-family: Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  .glow {
+    pointer-events: none;
+    position: fixed;
+    inset: -10% 0 auto;
+    height: 50vh;
+    background:
+      radial-gradient(55% 80% at 50% 0%, rgba(124, 58, 237, .28), transparent 70%),
+      radial-gradient(40% 50% at 85% 8%, rgba(239, 150, 72, .14), transparent 60%);
+    z-index: 0;
+  }
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 20px 48px;
+    background: rgba(7,8,12,.70);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .brand img {
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    object-fit: cover;
+    border: 1px solid rgba(255,255,255,.2);
+  }
+  .site-nav { display: flex; align-items: center; gap: 28px; font-size: 14px; }
+  .site-nav a { color: rgba(255,255,255,.7); text-decoration: none; }
+  .site-nav a:hover, .site-nav a.current { color: #fff; }
+  .nav-cta {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background: var(--fg);
+    color: #171717;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+  }
+  .nav-cta:hover { background: #fff; }
+  @media (max-width: 768px) {
+    .site-header { padding: 20px 24px; }
+    .site-nav { display: none; }
+  }
+  .wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 48px 24px 80px; }
+  .page-kicker {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    margin-bottom: 12px;
+  }
+  .page-title {
+    margin: 0 0 12px;
+    font-size: clamp(2rem, 5vw, 3.25rem);
+    font-weight: 200;
+    letter-spacing: -0.04em;
+    line-height: 1.1;
+  }
+  .page-sub { color: var(--muted); font-size: 15px; font-weight: 300; margin-bottom: 28px; }
+  .intro {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 18px 22px;
+    border-radius: 16px;
+    margin-bottom: 28px;
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--muted);
+  }
+  .intro strong { color: var(--text); font-weight: 500; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .tab {
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    cursor: pointer;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: all 0.15s;
+    font-family: inherit;
+  }
+  .tab:hover { border-color: rgba(255,255,255,.25); color: var(--text); }
+  .tab.active {
+    background: var(--fg);
+    color: #171717;
+    border-color: var(--fg);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 16px;
+  }
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,.4);
+    margin: 0 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .muted { color: var(--muted); font-weight: 300; font-size: 14px; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 640px) { .row { grid-template-columns: 1fr; } }
+  .field { margin-bottom: 12px; }
+  .field label { display: block; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 4px; }
+  .quote {
+    background: rgba(255,255,255,.04);
+    border-left: 2px solid var(--orange);
+    padding: 10px 14px;
+    border-radius: 0 12px 12px 0;
+    font-size: 13.5px;
+    color: var(--muted);
+    font-weight: 300;
+    margin: 10px 0;
+  }
+  .cat {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .cat:last-child { border-bottom: 0; }
+  .cat:hover .name { color: #fff; }
+  .cat .code { font-size: 12px; color: rgba(255,255,255,.4); font-weight: 500; }
+  .detail {
+    display: none;
+    margin-top: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: rgba(255,255,255,.04);
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--muted);
+  }
+  .detail.visible { display: block; }
+  .detail strong { color: var(--text); font-weight: 500; }
+  .page-footer {
+    margin-top: 48px;
+    padding: 24px 0 0;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: rgba(255,255,255,.45);
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .page-footer a { color: rgba(255,255,255,.7); text-decoration: none; }
+  .page-footer a:hover { color: #fff; }
+  .other-demos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+  .other-demos a {
+    font-size: 12px;
+    color: rgba(255,255,255,.7);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+  }
+  .other-demos a:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+</style>
+</head>
+<body>
+<div class="glow" aria-hidden="true"></div>
+<header class="site-header">
+  <a class="brand" href="/"><img src="/assets/joseph-deville.jpg" alt="Joseph DeVille"><span>Joseph DeVille</span></a>
+  <nav class="site-nav">
+    <a href="/#work">Work</a>
+    <a href="/#architecture">Architecture</a>
+    <a href="/#experience">Experience</a>
+    <a href="/case-studies/">Case studies</a>
+    <a class="current" href="/demo/">Demo</a>
+    <a href="/#about">About</a>
+  </nav>
+  <a class="nav-cta" href="/JosephDeville-Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
+</header>
+<div class="wrap">
+  <div class="page-kicker">Interactive walkthrough · Trigger.dev + Gong + Claude</div>
+  <h1 class="page-title">Closed-lost analysis</h1>
+  <p class="page-sub">CRM lost reason versus what the calls actually show. Synthetic deal. Built by Joseph DeVille.</p>
+
+  <div class="other-demos">
+    <a href="/demo/">Hermes</a>
+    <a href="/demo/lead-routing/">Lead routing</a>
+    <a href="/demo/crm/">Salesforce + HubSpot</a>
+    <a href="/demo/call-prep/">Call prep</a>
+    <a href="/demo/se-request/">SE request</a>
+    <a href="/demo/closed-lost/">Closed-lost</a>
+    <a href="/demo/slack-assistant/">Slack assistant</a>
+  </div>
+
+  <div class="intro">
+    <p><strong>What it is.</strong> A Trigger.dev task that runs when a Salesforce opportunity moves to Closed Lost. It pulls Gong transcripts and asks Claude for a forensic read.</p>
+    <p style="margin-top:10px"><strong>What it does.</strong> It compares the AE’s CRM lost reason with economic-buyer presence, competitor handling, and pivot points, then posts a Slack brief to deal intelligence. Sample below uses made-up names and quotes.</p>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Closed-lost views">
+    <button type="button" class="tab active" data-target="p1">1 · CRM claim</button>
+    <button type="button" class="tab" data-target="p2">2 · Call evidence</button>
+    <button type="button" class="tab" data-target="p3">3 · Forensic categories</button>
+  </div>
+
+  <div class="panel active" id="p1">
+    <div class="card">
+      <div class="section-label">Salesforce opportunity · Closed Lost</div>
+      <div class="row">
+        <div>
+          <div class="field"><label>Account</label><div>Harborline Analytics</div></div>
+          <div class="field"><label>Opportunity</label><div>New logo · Platform + services</div></div>
+          <div class="field"><label>Close date</label><div>12 Nov 2026</div></div>
+        </div>
+        <div>
+          <div class="field"><label>AE lost reason</label><div>Budget / no budget this year</div></div>
+          <div class="field"><label>Stage at loss</label><div>Proposal / negotiation</div></div>
+          <div class="field"><label>Trigger</label><div>StageName = Closed Lost → HTTP to Trigger.dev</div></div>
+        </div>
+      </div>
+      <p class="muted">The AE field is the claim. The analyzer treats it as a hypothesis, not the answer.</p>
+    </div>
+  </div>
+
+  <div class="panel" id="p2">
+    <div class="card">
+      <div class="section-label">Gong transcripts (synthetic excerpts)</div>
+      <p class="muted" style="margin-top:0">Four recorded calls. Titles and quotes are sample output, not a real customer.</p>
+      <div class="quote">Discovery, week 2 — Champion: “If we cannot get our VP Eng on a call this quarter, this dies. He owns the stack.” VP Eng never appears on later recordings.</div>
+      <div class="quote">Competitive, week 6 — AE: “They mentioned incumbent maintenance cost.” No TCO follow-up in the remaining two calls.</div>
+      <div class="quote">Late-stage, week 11 — Champion: “Finance asked for a 12-month payback. I did not have a number.” AE CRM reason recorded as budget.</div>
+    </div>
+  </div>
+
+  <div class="panel" id="p3">
+    <div class="card">
+      <div class="section-label">Root-cause categories · click a row</div>
+      <p class="muted" style="margin-top:0">Primary call on this sample: no economic buyer. Budget is the CRM label, not the forensic primary.</p>
+      <div class="cat" data-detail="buyer">
+        <span class="name">No economic buyer on a call</span>
+        <span class="code">PRIMARY</span>
+      </div>
+      <div class="cat" data-detail="backstage">
+        <span class="name">Competitor mentioned, TCO not countered</span>
+        <span class="code">secondary</span>
+      </div>
+      <div class="cat" data-detail="value">
+        <span class="name">Value / payback never shown</span>
+        <span class="code">secondary</span>
+      </div>
+      <div class="cat" data-detail="budget">
+        <span class="name">Genuine budget constraint</span>
+        <span class="code">not supported</span>
+      </div>
+      <div class="detail" id="cat-detail"></div>
+    </div>
+    <div class="card">
+      <div class="section-label">Slack · #deal-intelligence</div>
+      <p class="muted" style="margin-top:0">Block Kit alert the task would post. Synthetic copy.</p>
+      <p class="muted">Harborline Analytics · Closed Lost. CRM said budget. Transcripts show VP Eng never joined, incumbent TCO unaddressed, payback number missing. Suggested coaching: require economic-buyer presence before proposal stage.</p>
+    </div>
+  </div>
+
+  <div class="page-footer">
+    <div>Joseph DeVille · Houston, TX</div>
+    <div>
+      <a href="/demo/">Hermes</a> ·
+      <a href="/demo/se-request/">SE request</a> ·
+      <a href="/demo/slack-assistant/">Slack assistant</a> ·
+      <a href="/#work">Work</a>
+    </div>
+  </div>
+</div>
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = document.querySelectorAll('.panel');
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      tabs.forEach((t) => t.classList.remove('active'));
+      panels.forEach((p) => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.target).classList.add('active');
+    });
+  });
+
+  const details = {
+    buyer: '<strong>Primary.</strong> Champion named the VP of Engineering as the stack owner. That title never appears as a Gong participant. Category: no_economic_buyer.',
+    backstage: '<strong>Secondary.</strong> Incumbent maintenance cost came up once. No TCO or switching-cost follow-up in later calls. Category: backstage_not_countered.',
+    value: '<strong>Secondary.</strong> Finance asked for a 12-month payback. No ROI number was presented. Category: value_not_demonstrated.',
+    budget: '<strong>Not supported as primary.</strong> Budget is the CRM pick-list value. Transcripts do not show a frozen budget; they show a missing buyer and a missing number.'
+  };
+  const box = document.getElementById('cat-detail');
+  document.querySelectorAll('.cat').forEach((row) => {
+    row.addEventListener('click', () => {
+      box.innerHTML = details[row.dataset.detail];
+      box.classList.add('visible');
+    });
+  });
+</script>
+</body>
+</html>

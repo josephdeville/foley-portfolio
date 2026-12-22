@@ -19,7 +19,13 @@ At **Cortex** I was the first in-house GTM engineer (**17 shipped builds**), wit
 | # | Build | Outcome | Links |
 |---|-------|---------|-------|
 | 1 | **Deep Research + Hermes** — calendar-booking trigger → research packet → persona/close plan → learning outbound | Part of **$1.57M** pipeline influence; pre-call brief in Slack ~30 min before the meeting | **[Interactive demo](./demo/index.html)** · [Case study](./case-studies/01-cortex-deep-research-agent.md) |
-| 2 | **Signal-driven BDR feed** — Clay waterfalls, daily signal scoring, Salesforce suppression & routing | **10,000+** leads scored; replaced static Salesforce queues | [Case study](./case-studies/02-cortex-signal-driven-bdr-feed.md) |
+| 2 | **Signal list building** — Clay waterfalls, daily signal scoring, Salesforce suppression & routing | **10,000+** leads scored; replaced static Salesforce queues | [Case study](./case-studies/02-cortex-signal-driven-bdr-feed.md) · [Gallery card](https://josephdeville.com/#work) |
+| 2a | **Slack agents** — Hermes Cortex App Home, request modals, morning/evening nudges | Production Cortex pattern; static thread preview | **[Walkthrough](./demo/slack-assistant/index.html)** |
+| 2b | **Lead routing** — suppress CRM conflicts, pick owner, write Salesforce + HubSpot queues | Production Cortex pattern; static walkthrough | **[Walkthrough](./demo/lead-routing/index.html)** |
+| 2c | **Salesforce + HubSpot** — Clay waterfall write-back into both CRMs (no public HubSpot agent repo) | Production Cortex / Crux / Rainforest pattern | **[Walkthrough](./demo/crm/index.html)** |
+| 2d | **Reporting automation** — Closed Lost forensic vs CRM reason; Forecast Evidence Engine for Commit vs evidence | Production Cortex pattern + live app | **[Walkthrough](./demo/closed-lost/index.html)** · [Forecast app](https://forecast-evidence-engine.vercel.app/) |
+| 2e | **BDR/SDR call prep** — trigger, talk track, outcome write-back (not a hosted dialer) | Hermes + BDR feed pattern | **[Walkthrough](./demo/call-prep/index.html)** |
+| 2f | **SE request routing** — Slack slash command → qualify opp → load-aware SE suggestion → human Assign stamps CRM | Production Cortex pattern; static walkthrough | **[Walkthrough](./demo/se-request/index.html)** |
 | 3 | **Deliverability infrastructure** (Rainforest QA) | **40%** drop in hard bounces; cross-platform suppression sync | [Case study](./case-studies/03-rainforest-qa-deliverability.md) |
 | 4 | **Outbound + experiment discipline** (Anchor Browser, Crux) | Self-sourced engagements; **kill rule at 500 sends/variant**; ~1.7–1.9% reply benchmark | [Case study](./case-studies/04-anchor-browser-crux-outbound.md) |
 | 5 | **GTM account intelligence** | Scored accounts + coded **eval rubric** before rep queue | [Repo](https://github.com/josephdeville/sanity-gtm-account-intelligence) · [Live app](https://jd-sanity-gtm-brief.netlify.app) |
