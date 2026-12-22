@@ -1,6 +1,8 @@
 # Interactive demos
 
-Static, self-contained walkthroughs. No backend, no API keys, no tracking.
+The six GTM systems (lists, Slack, routing, CRM, reporting, call prep) are the first path on the [home page](https://josephdeville.com/#systems). These pages are the walkthroughs those rows open.
+
+Static, self-contained. No backend, no API keys, no tracking.
 
 | Walkthrough | Path | GTM motion |
 |---|---|---|

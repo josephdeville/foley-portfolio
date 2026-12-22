@@ -228,6 +228,12 @@
     padding: 6px 12px;
   }
   .other-demos a:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+
+  .other-demos a.here, .systems-bar a.here {
+    background: var(--fg, #f4f1ea);
+    color: #171717;
+    border-color: var(--fg, #f4f1ea);
+  }
 </style>
 </head>
 <body>
@@ -235,11 +241,9 @@
 <header class="site-header">
   <a class="brand" href="/"><img src="/assets/joseph-deville.jpg" alt="Joseph DeVille"><span>Joseph DeVille</span></a>
   <nav class="site-nav">
+    <a href="/#systems">Systems</a>
     <a href="/#work">Work</a>
-    <a href="/#architecture">Architecture</a>
-    <a href="/#experience">Experience</a>
     <a href="/case-studies/">Case studies</a>
-    <a class="current" href="/demo/">Demo</a>
     <a href="/#about">About</a>
   </nav>
   <a class="nav-cta" href="/JosephDeville-Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
@@ -249,14 +253,16 @@
   <h1 class="page-title">Closed-lost analysis</h1>
   <p class="page-sub">CRM lost reason versus what the calls actually show. Synthetic deal. Built by Joseph DeVille.</p>
 
-  <div class="other-demos">
+  <div class="other-demos" aria-label="Six GTM systems">
+    <a href="/#systems">All six</a>
+    <a href="/case-studies/#cs-02">1 Lists</a>
+    <a href="/demo/slack-assistant/">2 Slack</a>
+    <a href="/demo/lead-routing/">3 Routing</a>
+    <a href="/demo/crm/">4 CRM</a>
+    <a href="/demo/closed-lost/" class="here">5 Reporting</a>
+    <a href="/demo/call-prep/">6 Call prep</a>
     <a href="/demo/">Hermes</a>
-    <a href="/demo/lead-routing/">Lead routing</a>
-    <a href="/demo/crm/">Salesforce + HubSpot</a>
-    <a href="/demo/call-prep/">Call prep</a>
     <a href="/demo/se-request/">SE request</a>
-    <a href="/demo/closed-lost/">Closed-lost</a>
-    <a href="/demo/slack-assistant/">Slack assistant</a>
   </div>
 
   <div class="intro">
