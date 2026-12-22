@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>if (location.hostname.endsWith('.workers.dev')) location.replace('https://josephdeville.com' + location.pathname + location.search + location.hash);</script>
   <title>Joseph DeVille · GTM Engineer</title>
-  <meta name="description" content="Joseph DeVille builds the GTM system a BDR uses tomorrow morning: scored lists, Slack next-actions, one Salesforce/HubSpot owner, and call prep. Cortex: $1.57M across 17 builds.">
+  <meta name="description" content="Joseph DeVille designs GTM as a closed loop: public signal in, scored list, Slack next-action, one CRM owner, first sentence out. Cortex: $1.57M across 17 builds.">
   <link rel="canonical" href="https://josephdeville.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://josephdeville.com/">
   <meta property="og:title" content="Joseph DeVille · GTM Engineer">
-  <meta property="og:description" content="The GTM system a BDR uses tomorrow morning. Cortex: $1.57M pipeline influence across 17 builds.">
+  <meta property="og:description" content="GTM as a closed loop. Cortex: $1.57M pipeline influence across 17 builds.">
   <meta property="og:image" content="https://josephdeville.com/assets/hermes.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css">
+  <link rel="stylesheet" href="/css/site.css?v=sys1">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,9 +29,9 @@
     </a>
     <nav class="site-nav" aria-label="Primary">
       <ul>
-        <li><a href="#loop">The loop</a></li>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#path">Path</a></li>
+        <li><a href="#loop">System</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#work">Proof</a></li>
         <li><a href="/case-studies/">Case studies</a></li>
       </ul>
     </nav>
@@ -46,10 +46,10 @@
       <section class="hero">
         <div>
           <p class="kicker">GTM Engineer · Houston · Remote</p>
-          <h1>I build the systems <em>a sales team runs on.</em></h1>
-          <p class="lede">A public signal becomes a scored account, a Slack ping, one Salesforce owner, and a sentence to open the call. That is the morning a BDR actually uses.</p>
+          <h1>I design the GTM system <em>as a closed loop.</em></h1>
+          <p class="lede">Signal in. Next action out. Evidence back in. A BDR never starts from a static list — they start from a scored account, a Slack ping, one owner, and a sentence that still carries the trigger.</p>
           <div class="hero-actions">
-            <a class="btn btn-orange" href="#loop">Watch one account move</a>
+            <a class="btn btn-orange" href="#loop">See the system</a>
             <a class="btn" href="/JosephDeville-Resume.pdf" download="JosephDeville-Resume.pdf">Resume PDF</a>
           </div>
         </div>
@@ -75,280 +75,252 @@
         </div>
       </section>
 
-      <div class="with" aria-label="Builds with">
-        <span>HubSpot</span>
-        <span>Salesforce</span>
-        <span>Clay</span>
-        <span>Slack</span>
-        <span>Gong</span>
-        <span>Python</span>
-        <span>TypeScript</span>
-        <span>n8n</span>
-        <span>LangChain</span>
-        <span>Marketo</span>
-      </div>
-
-      <section id="loop" class="section arch">
+      <section id="loop" class="section machine">
         <span id="systems" hidden></span>
-        <p class="kicker">What I run</p>
-        <h2>One loop, six systems.</h2>
-        <p class="section-lead">Same path every morning. Click a box to open the walkthrough or case study.</p>
-        <ol class="arch-flow">
-          <li>
-            <a href="#step-lists">
-              <span class="n">01</span>
-              <strong>Lists</strong>
-              <small>Clay waterfalls with a why-today on the row.</small>
-            </a>
-          </li>
-          <li>
-            <a href="#step-slack">
-              <span class="n">02</span>
-              <strong>Slack</strong>
-              <small>Next action in the channel already open.</small>
-            </a>
-          </li>
-          <li>
-            <a href="#step-routing">
-              <span class="n">03</span>
-              <strong>Route</strong>
-              <small>Suppressions first. Any fail stops the write.</small>
-            </a>
-          </li>
-          <li>
-            <a href="#step-crm">
-              <span class="n">04</span>
-              <strong>CRM</strong>
-              <small>One Salesforce / HubSpot owner.</small>
-            </a>
-          </li>
-          <li>
-            <a href="#step-report">
-              <span class="n">05</span>
-              <strong>Report</strong>
-              <small>Closed-lost is a claim until Gong is checked.</small>
-            </a>
-          </li>
-          <li>
-            <a href="#step-prep">
-              <span class="n">06</span>
-              <strong>Call</strong>
-              <small>Trigger, first sentence, likely objections.</small>
-            </a>
-          </li>
-        </ol>
-        <p class="arch-caption">Signal → Slack → owner → CRM → evidence → first sentence</p>
-      </section>
+        <p class="kicker">The system</p>
+        <h2>One account through the whole loop.</h2>
+        <p class="section-lead">GTM engineering is systems work: inputs, control, state, feedback. Click a surface to open the walkthrough. Lumenwell Labs is the same synthetic sample used in the demos — production at Cortex ran this loop for BDRs every morning.</p>
 
-      <section id="stack" class="section">
-        <p class="kicker">The stack, top to bottom</p>
-        <h2>One account, six systems, one owner.</h2>
-        <p class="section-lead">Lumenwell Labs is synthetic, the same sample used in the walkthroughs. Production at Cortex ran this loop for BDRs every morning.</p>
+        <div class="schematic" role="img" aria-label="Closed GTM loop. Public signals in, first sentence out, Gong evidence feeding the next morning.">
+          <div class="sch-io">
+            <span>In</span>
+            <strong>Public signals</strong>
+            <small>Hiring · stack · funding</small>
+          </div>
+          <div class="sch-arrow" aria-hidden="true">→</div>
+          <ol class="sch-steps">
+            <li><a href="#step-lists"><b>01</b> Score</a></li>
+            <li><a href="#step-slack"><b>02</b> Alert</a></li>
+            <li><a href="#step-routing"><b>03</b> Gate</a></li>
+            <li><a href="#step-crm"><b>04</b> Write</a></li>
+            <li><a href="#step-report"><b>05</b> Check</a></li>
+            <li><a href="#step-prep"><b>06</b> Open</a></li>
+          </ol>
+          <div class="sch-arrow" aria-hidden="true">→</div>
+          <div class="sch-io out">
+            <span>Out</span>
+            <strong>First sentence</strong>
+            <small>Trigger still on the card</small>
+          </div>
+          <p class="sch-learn"><span>Learn</span> Closed-lost is a claim until Gong is checked. That evidence writes back into tomorrow’s score.</p>
+        </div>
 
-        <ol class="flow">
-          <li id="step-lists">
-            <div class="step-meta">
-              <div class="num">01 · Lists</div>
-              <h3>Signal list building</h3>
-              <p>Daily Clay waterfalls replace a static Salesforce export. Score is the hypothesis. Why-today is attached to the row.</p>
-              <a href="/case-studies/#cs-02">Case study →</a>
-            </div>
-            <a class="ui" href="/case-studies/#cs-02">
-              <div class="ui-label">Morning waterfall · today</div>
-              <div class="rows">
-                <div class="row">
-                  <b>Lumenwell Labs</b>
-                  <span class="score">91</span>
-                  <span class="trigger">Hiring · Staff Backend · 11h</span>
-                </div>
-                <div class="row">
-                  <b>Northwind Payments</b>
-                  <span class="score">88</span>
-                  <span class="trigger">Stack · Snowflake on job reqs</span>
-                </div>
-                <div class="row">
-                  <b>Harborline Analytics</b>
-                  <span class="score">74</span>
-                  <span class="trigger">Series B closed this week</span>
-                </div>
-              </div>
-            </a>
-          </li>
-
-          <li id="step-slack">
-            <div class="step-meta">
-              <div class="num">02 · Slack</div>
-              <h3>Slack agents</h3>
-              <p>Hermes Cortex lives in the channel the team already has open. Next action, not another dashboard.</p>
-              <a href="/demo/slack-assistant/">Walkthrough →</a>
-            </div>
-            <a class="ui slack" href="/demo/slack-assistant/">
-              <div class="slack-side">
-                <strong>GTM workspace</strong>
-                <div># pipeline-alerts</div>
-                <div># deal-desk</div>
-                <div class="here"># gtm-assist</div>
-              </div>
-              <div class="slack-main">
-                <div class="msg">
-                  <div class="av">H</div>
-                  <div>
-                    <div class="who">Hermes <span>7:12 AM</span></div>
-                    <p>Lumenwell Labs posted Staff Backend Engineer (Python) 11 hours ago. Fit 91. Jordan — this is yours.</p>
-                    <div class="quote">Trigger: hiring. No open opp. No sequence. Owner empty until routing clears CRM.</div>
+        <ol class="board">
+          <li>
+            <a class="cell" id="step-lists" href="/case-studies/#cs-02">
+              <header class="cell-head">
+                <span class="n">01</span>
+                <span class="layer">Sense</span>
+                <h3>List building</h3>
+              </header>
+              <div class="ui">
+                <div class="ui-label">Morning waterfall · today</div>
+                <div class="rows">
+                  <div class="row">
+                    <b>Lumenwell Labs</b>
+                    <span class="score">91</span>
+                    <span class="trigger">Hiring · Staff Backend · 11h</span>
+                  </div>
+                  <div class="row">
+                    <b>Northwind Payments</b>
+                    <span class="score">88</span>
+                    <span class="trigger">Stack · Snowflake on job reqs</span>
+                  </div>
+                  <div class="row">
+                    <b>Harborline Analytics</b>
+                    <span class="score">74</span>
+                    <span class="trigger">Series B closed this week</span>
                   </div>
                 </div>
               </div>
+              <p class="cell-io"><b>In</b> job reqs, stack, funding <span>→</span> <b>Out</b> scored row + why-today</p>
             </a>
           </li>
 
-          <li id="step-routing">
-            <div class="step-meta">
-              <div class="num">03 · Routing</div>
-              <h3>Lead routing</h3>
-              <p>A scored row does not hit a rep until CRM conflicts are clear. Any fail stops the write.</p>
-              <a href="/demo/lead-routing/">Walkthrough →</a>
-            </div>
-            <a class="ui" href="/demo/lead-routing/">
-              <div class="ui-label">Hard suppression · Salesforce + HubSpot</div>
-              <div class="gates">
-                <div class="gate"><span>Active sequence</span><span class="pill">CLEAR</span></div>
-                <div class="gate"><span>Existing customer</span><span class="pill">CLEAR</span></div>
-                <div class="gate"><span>Closed-lost last 90 days</span><span class="pill">CLEAR</span></div>
-                <div class="gate"><span>Owned by another AE</span><span class="pill">CLEAR</span></div>
-              </div>
-              <div class="owner">Territory owner <span>→</span> <b>Jordan Blake · BDR, Mid-Market West</b></div>
-            </a>
-          </li>
-
-          <li id="step-crm">
-            <div class="step-meta">
-              <div class="num">04 · CRM</div>
-              <h3>Salesforce + HubSpot</h3>
-              <p>One match, gated fields, a human still enrolls the sequence. There is no public HubSpot agent repo.</p>
-              <a href="/demo/crm/">Walkthrough →</a>
-            </div>
-            <a class="ui" href="/demo/crm/">
-              <div class="ui-label">Identity resolution · sample IDs</div>
-              <div class="split-ui">
-                <div>
-                  <h4>Salesforce</h4>
-                  <p>Lead queue row</p>
-                  <p><span>Why-today</span> hiring · Staff Backend</p>
-                  <p><span>Owner</span> Jordan Blake</p>
+          <li>
+            <a class="cell" id="step-slack" href="/demo/slack-assistant/">
+              <header class="cell-head">
+                <span class="n">02</span>
+                <span class="layer">Route</span>
+                <h3>Slack agents</h3>
+              </header>
+              <div class="ui slack">
+                <div class="slack-side">
+                  <strong>GTM workspace</strong>
+                  <div># pipeline-alerts</div>
+                  <div># deal-desk</div>
+                  <div class="here"># gtm-assist</div>
                 </div>
-                <div>
-                  <h4>HubSpot</h4>
-                  <p>Contact owner stamped</p>
-                  <p><span>Task</span> morning follow-up</p>
-                  <p><span>Sequence</span> not auto-enrolled</p>
+                <div class="slack-main">
+                  <div class="msg">
+                    <div class="av">H</div>
+                    <div>
+                      <div class="who">Hermes <span>7:12 AM</span></div>
+                      <p>Lumenwell Labs posted Staff Backend Engineer (Python) 11 hours ago. Fit 91. Jordan — this is yours.</p>
+                      <div class="quote">Trigger: hiring. No open opp. No sequence. Owner empty until routing clears CRM.</div>
+                    </div>
+                  </div>
                 </div>
               </div>
+              <p class="cell-io"><b>In</b> scored row <span>→</span> <b>Out</b> next action in the channel already open</p>
             </a>
           </li>
 
-          <li id="step-report">
-            <div class="step-meta">
-              <div class="num">05 · Reporting</div>
-              <h3>Reporting automation</h3>
-              <p>Closed-lost is a claim until Gong is checked. The AE’s reason is the hypothesis, not the answer.</p>
-              <a href="/demo/closed-lost/">Walkthrough →</a>
-            </div>
-            <a class="ui" href="/demo/closed-lost/">
-              <div class="ui-label">Harborline Analytics · closed lost</div>
-              <div class="split-ui">
-                <div>
-                  <h4>CRM claim</h4>
-                  <p>Budget / no budget this year</p>
-                  <p><span>Stage</span> Proposal / negotiation</p>
+          <li>
+            <a class="cell" id="step-routing" href="/demo/lead-routing/">
+              <header class="cell-head">
+                <span class="n">03</span>
+                <span class="layer">Route</span>
+                <h3>Lead routing</h3>
+              </header>
+              <div class="ui">
+                <div class="ui-label">Hard suppression · Salesforce + HubSpot</div>
+                <div class="gates">
+                  <div class="gate"><span>Active sequence</span><span class="pill">CLEAR</span></div>
+                  <div class="gate"><span>Existing customer</span><span class="pill">CLEAR</span></div>
+                  <div class="gate"><span>Closed-lost last 90 days</span><span class="pill">CLEAR</span></div>
+                  <div class="gate"><span>Owned by another AE</span><span class="pill">CLEAR</span></div>
                 </div>
-                <div>
-                  <h4>Call evidence</h4>
-                  <p>Champion no-showed the last two Gongs.</p>
-                  <p><span>Next</span> Slack brief to deal desk</p>
+                <div class="owner">Territory owner <span>→</span> <b>Jordan Blake · BDR, Mid-Market West</b></div>
+              </div>
+              <p class="cell-io"><b>In</b> Slack ping <span>→</span> <b>Out</b> owner, or the write stops</p>
+            </a>
+          </li>
+
+          <li>
+            <a class="cell" id="step-crm" href="/demo/crm/">
+              <header class="cell-head">
+                <span class="n">04</span>
+                <span class="layer">Record</span>
+                <h3>Salesforce + HubSpot</h3>
+              </header>
+              <div class="ui">
+                <div class="ui-label">Identity resolution · sample IDs</div>
+                <div class="split-ui">
+                  <div>
+                    <h4>Salesforce</h4>
+                    <p>Lead queue row</p>
+                    <p><span>Why-today</span> hiring · Staff Backend</p>
+                    <p><span>Owner</span> Jordan Blake</p>
+                  </div>
+                  <div>
+                    <h4>HubSpot</h4>
+                    <p>Contact owner stamped</p>
+                    <p><span>Task</span> morning follow-up</p>
+                    <p><span>Sequence</span> not auto-enrolled</p>
+                  </div>
                 </div>
               </div>
+              <p class="cell-io"><b>In</b> gated owner <span>→</span> <b>Out</b> one match, human still enrolls</p>
             </a>
           </li>
 
-          <li id="step-prep">
-            <div class="step-meta">
-              <div class="num">06 · Call prep</div>
-              <h3>BDR / SDR call prep</h3>
-              <p>Trigger, first sentence, likely objections. Not a hosted dialer — none is public on this GitHub.</p>
-              <a href="/demo/call-prep/">Walkthrough →</a>
-            </div>
-            <a class="ui talk" href="/demo/call-prep/">
-              <div class="ui-label">Queue card · Jordan Blake</div>
-              <p class="open">“Elena — you posted Staff Backend Engineer yesterday. We usually get pulled in when that hire is covering a Snowflake backlog the current team can’t clear.”</p>
-              <p class="meta">Persona: technical, decisive VP Eng. Hang-up risk: feature dump. CRM: no open opp, no sequence.</p>
+          <li>
+            <a class="cell" id="step-report" href="/demo/closed-lost/">
+              <header class="cell-head">
+                <span class="n">05</span>
+                <span class="layer">Learn</span>
+                <h3>Reporting</h3>
+              </header>
+              <div class="ui">
+                <div class="ui-label">Harborline Analytics · closed lost</div>
+                <div class="split-ui">
+                  <div>
+                    <h4>CRM claim</h4>
+                    <p>Budget / no budget this year</p>
+                    <p><span>Stage</span> Proposal / negotiation</p>
+                  </div>
+                  <div>
+                    <h4>Call evidence</h4>
+                    <p>Champion no-showed the last two Gongs.</p>
+                    <p><span>Next</span> Slack brief to deal desk</p>
+                  </div>
+                </div>
+              </div>
+              <p class="cell-io"><b>In</b> closed-lost reason <span>→</span> <b>Out</b> claim vs Gong, written back</p>
+            </a>
+          </li>
+
+          <li>
+            <a class="cell" id="step-prep" href="/demo/call-prep/">
+              <header class="cell-head">
+                <span class="n">06</span>
+                <span class="layer">Learn</span>
+                <h3>Call prep</h3>
+              </header>
+              <div class="ui talk">
+                <div class="ui-label">Queue card · Jordan Blake</div>
+                <p class="open">“Elena — you posted Staff Backend Engineer yesterday. We usually get pulled in when that hire is covering a Snowflake backlog the current team can’t clear.”</p>
+                <p class="meta">Persona: technical, decisive VP Eng. Hang-up risk: feature dump. CRM: no open opp, no sequence.</p>
+              </div>
+              <p class="cell-io"><b>In</b> trigger + owner <span>→</span> <b>Out</b> first sentence, likely objections</p>
             </a>
           </li>
         </ol>
-        <p class="also">Also in this loop: <a href="/demo/">Deep Research + Hermes</a> (the full pre-call packet) · <a href="/demo/se-request/">SE request routing</a> · <a href="/builds/">more builds</a></p>
+        <p class="also">Also on this loop: <a href="/demo/">Deep Research + Hermes</a> · <a href="/demo/se-request/">SE request routing</a> · <a href="/builds/">more builds</a></p>
+      </section>
+
+      <section id="skills" class="section">
+        <p class="kicker">GTM engineer skills</p>
+        <h2>Four layers. Same loop.</h2>
+        <p class="section-lead">A GTM engineer does not own a tool. They own the system that turns a public signal into a BDR’s first sentence — and writes evidence back so the next morning is better.</p>
+        <div class="layers">
+          <article>
+            <span class="tag">Sense</span>
+            <h3>Signal architecture</h3>
+            <p>Clay waterfalls replace a static Salesforce export. Score is the hypothesis. Why-today is attached to the row so the queue ages in hours, not weeks.</p>
+            <p class="stack">Clay · scoring · enrichment</p>
+            <a href="#step-lists">01 Lists →</a>
+          </article>
+          <article>
+            <span class="tag">Route</span>
+            <h3>Orchestration &amp; control</h3>
+            <p>Slack is the action surface. Routing is the kill switch. A scored row does not hit a rep until CRM conflicts are clear. Any fail stops the write.</p>
+            <p class="stack">Slack · n8n · suppression</p>
+            <a href="#step-slack">02 Slack · 03 Route →</a>
+          </article>
+          <article>
+            <span class="tag">Record</span>
+            <h3>CRM architecture</h3>
+            <p>One Salesforce / HubSpot match, gated fields, a human still enrolls the sequence. There is no silent overwrite and no public HubSpot agent repo.</p>
+            <p class="stack">Salesforce · HubSpot · Marketo</p>
+            <a href="#step-crm">04 CRM →</a>
+          </article>
+          <article>
+            <span class="tag">Learn</span>
+            <h3>Evidence &amp; enablement</h3>
+            <p>Closed-lost is a claim until Gong is checked. Call prep uses the same trigger that scored the row. Feedback is what makes the loop a system.</p>
+            <p class="stack">Gong · SQL · call prep</p>
+            <a href="#step-report">05 Report · 06 Call →</a>
+          </article>
+        </div>
       </section>
 
       <section id="work" class="section">
-        <p class="kicker">Selected work</p>
-        <h2>Three builds that changed the morning.</h2>
-        <p class="section-lead">Confirmed numbers only. The loop above is how Cortex BDRs got a queue.</p>
-        <div class="proof">
+        <p class="kicker">Proof</p>
+        <h2>What that loop did in production.</h2>
+        <p class="section-lead">Confirmed numbers only. Synthetic walkthrough data is labeled as sample.</p>
+        <div class="outcomes">
           <article>
-            <div>
-              <p class="kicker">01 · Cortex</p>
-              <h3>$1.57M across 17 builds</h3>
-              <p>First in-house GTM engineer. Hermes pre-call briefs, daily signal-driven BDR queues, Slack SE routing, Clay waterfalls into Salesforce / HubSpot / Marketo.</p>
-            </div>
-            <div class="col">
-              <h4>Why it exists</h4>
-              <p>BDRs started from a static Salesforce export. By the time a row was worked, the hiring or stack change was cold.</p>
-            </div>
-            <div class="col">
-              <h4>How it works</h4>
-              <p>Daily waterfalls score the hypothesis, Slack carries the next action, routing refuses a dirty CRM write, Hermes writes the first sentence.</p>
-            </div>
-            <div class="col">
-              <h4>What changed</h4>
-              <p>Leadership ops memo: $1.57M influenced pipeline across 17 production builds. 10k+ leads scored.</p>
-            </div>
+            <p class="kicker">01 · Cortex</p>
+            <p class="stat">$1.57M</p>
+            <h3>17 production builds</h3>
+            <p>First in-house GTM engineer. Daily signal-driven BDR queues, Slack SE routing, Hermes pre-call briefs, Clay waterfalls into Salesforce / HubSpot / Marketo. 10k+ leads scored.</p>
+            <a href="/case-studies/#cs-02">Case study →</a>
           </article>
           <article>
-            <div>
-              <p class="kicker">02 · Rainforest QA</p>
-              <h3>40% drop in hard bounces</h3>
-              <p>Unified bounce suppression across MAPs and receiver-specific throttling. QA agents cut manual testing time 40% in the same period.</p>
-            </div>
-            <div class="col">
-              <h4>Why it exists</h4>
-              <p>A bounce in one sender kept getting mailed from another. Reputation was on a short path to blocklists.</p>
-            </div>
-            <div class="col">
-              <h4>How it works</h4>
-              <p>One suppression source of truth, per-mailbox caps, receiver pacing, SPF / DKIM / DMARC locked before volume.</p>
-            </div>
-            <div class="col">
-              <h4>What changed</h4>
-              <p>Hard bounces down 40%. Sender reputation recovered inside the quarter.</p>
-            </div>
+            <p class="kicker">02 · Rainforest QA</p>
+            <p class="stat">40%</p>
+            <h3>Drop in hard bounces</h3>
+            <p>One suppression source of truth across MAPs, receiver-specific throttling, SPF / DKIM / DMARC locked before volume. QA agents cut manual testing time 40% in the same period.</p>
+            <a href="/case-studies/#cs-03">Case study →</a>
           </article>
           <article>
-            <div>
-              <p class="kicker">03 · Anchor Browser &amp; Crux</p>
-              <h3>22-mailbox outbound + kill rules</h3>
-              <p>Landed both via own outbound. Five-domain pools, ~89% scanner-click filter, HubSpot reply ~1.7–1.9%, kill at 500 sends.</p>
-            </div>
-            <div class="col">
-              <h4>Why it exists</h4>
-              <p>Consulting pipeline had to be sourced without burning domains. Then the same motion had to run in production for the client.</p>
-            </div>
-            <div class="col">
-              <h4>How it works</h4>
-              <p>22 mailboxes across 5 domains, 55+ microsegments, scanner-click filter, kill rule at 500 sends under 0.5% positive reply.</p>
-            </div>
-            <div class="col">
-              <h4>What changed</h4>
-              <p>Both engagements started from this outbound. Reply quality was measurable by microsegment in HubSpot.</p>
-            </div>
+            <p class="kicker">03 · Anchor Browser &amp; Crux</p>
+            <p class="stat">22</p>
+            <h3>Mailbox outbound + kill rules</h3>
+            <p>Landed both via own outbound. Five-domain pools, ~89% scanner-click filter, HubSpot reply ~1.7–1.9%, kill at 500 sends under 0.5% positive reply.</p>
+            <a href="/case-studies/#cs-04">Case study →</a>
           </article>
         </div>
       </section>
@@ -356,79 +328,28 @@
       <section id="path" class="section">
         <span id="experience" hidden></span>
         <p class="kicker">Path</p>
-        <h2>Why the systems work: I sat in the seat first.</h2>
+        <h2>Why the systems hold: I sat in the seat first.</h2>
         <p class="section-lead">IT, then an SDR bag, then GTM engineering. Full resume is the PDF.</p>
-        <ol class="jobs">
+        <ol class="beats">
           <li>
-            <h3>Cortex <span>· GTM Engineer</span></h3>
-            <div class="when">Oct 2025 – Jul 2026</div>
-            <p>First in-house GTM engineer. 17 production systems credited with $1.57M pipeline influence, including the loop on this page.</p>
+            <span class="n">01</span>
+            <h3>I could build it</h3>
+            <p class="when">IT · 2014 – 2023</p>
+            <p>Hybrid cloud, Intune / Azure / Jamf MDM, helpdesk at Ellucian, BrookeSource, and Amazon. A.S. Information Technology, ITT Technical Institute.</p>
           </li>
           <li>
-            <h3>Ignyte Assurance <span>· GTM Engineer</span></h3>
-            <div class="when">Apr 2024 – Oct 2025</div>
-            <p>LangChain agents for qualification and forecasting, TypeScript marketing-to-sales services, Python ETL for executive reporting.</p>
+            <span class="n">02</span>
+            <h3>I carried the bag</h3>
+            <p class="when">Jamf · SDR · 2023 – 2024</p>
+            <p>Enterprise SDR. The queue, the Slack ping, and the first sentence on this page are built for that morning — not a dashboard a manager stares at.</p>
           </li>
           <li>
-            <h3>Rainforest QA <span>· RevOps Engineer</span></h3>
-            <div class="when">Apr 2024 – Jan 2025</div>
-            <p>QA agents and multi-MAP sending with centralized bounce suppression.</p>
-          </li>
-          <li>
-            <h3>Jamf <span>· Sales Development Representative</span></h3>
-            <div class="when">Jul 2023 – Apr 2024</div>
-            <p>Carried an enterprise SDR bag. The queue, the Slack ping, and the first sentence are built for that morning.</p>
-          </li>
-          <li>
-            <h3>Ellucian and earlier IT</h3>
-            <div class="when">2014 – 2023</div>
-            <p>Hybrid cloud, Intune / Azure / Jamf MDM, helpdesk at BrookeSource and Amazon. A.S. Information Technology, ITT Technical Institute.</p>
+            <span class="n">03</span>
+            <h3>I run the loop</h3>
+            <p class="when">RevOps → GTM Engineer · 2024 – 2026</p>
+            <p>Rainforest QA, Ignyte Assurance, then first in-house GTM engineer at Cortex: 17 production systems credited with $1.57M pipeline influence.</p>
           </li>
         </ol>
-      </section>
-
-      <section id="tools" class="section">
-        <p class="kicker">Tools</p>
-        <h2>Hands-on, in production.</h2>
-        <p class="section-lead">Not a logo wall. The stack the loop above actually writes to.</p>
-        <div class="tool-grid">
-          <div>
-            <h3>CRM &amp; platform</h3>
-            <ul>
-              <li>Salesforce</li>
-              <li>HubSpot</li>
-              <li>Marketo</li>
-              <li>Gong</li>
-            </ul>
-          </div>
-          <div>
-            <h3>GTM stack</h3>
-            <ul>
-              <li>Clay</li>
-              <li>Slack</li>
-              <li>n8n</li>
-              <li>Smartlead / Instantly</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Code &amp; data</h3>
-            <ul>
-              <li>Python</li>
-              <li>TypeScript</li>
-              <li>SQL</li>
-              <li>LangChain / CrewAI</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Practice</h3>
-            <ul>
-              <li>Lead routing &amp; scoring</li>
-              <li>Deliverability</li>
-              <li>Closed-lost analysis</li>
-              <li>Call prep for BDRs</li>
-            </ul>
-          </div>
-        </div>
       </section>
 
       <section id="about" class="section">
@@ -478,8 +399,9 @@
         Joseph DeVille · Houston, TX
       </a>
       <nav aria-label="Footer">
-        <a href="#loop">The loop</a>
-        <a href="#work">Work</a>
+        <a href="#loop">System</a>
+        <a href="#skills">Skills</a>
+        <a href="#work">Proof</a>
         <a href="/case-studies/">Case studies</a>
         <a href="/builds/">More builds</a>
         <a href="/demo/">Hermes</a>
