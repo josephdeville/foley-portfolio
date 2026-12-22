@@ -17,21 +17,22 @@
   <link rel="icon" href="/assets/favicon.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/site.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="site-header">
     <a class="brand" href="/">
-      <img src="/assets/joseph-deville.jpg" alt="" width="28" height="28">
-      Joseph DeVille
+      <img class="mark" src="/assets/gtm-works-of-art-logo.webp" alt="GTM Works of Art">
+      <span class="who">Joseph DeVille</span>
     </a>
     <nav class="site-nav" aria-label="Primary">
       <ul>
         <li><a href="#loop">The loop</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#path">Path</a></li>
         <li><a href="/case-studies/">Case studies</a></li>
-        <li><a href="#about">About</a></li>
       </ul>
     </nav>
     <div class="header-actions">
@@ -43,13 +44,16 @@
   <main id="main">
     <div class="wrap">
       <section class="hero">
-        <p class="kicker">GTM Engineer · Houston · Remote</p>
-        <h1>Joseph DeVille</h1>
-        <p class="lede">I build the system a BDR uses tomorrow morning. A public signal becomes a scored account, a Slack ping, one Salesforce owner, and a sentence to open the call.</p>
-        <div class="hero-actions">
-          <a class="btn btn-solid" href="#loop">Watch one account move</a>
-          <a class="btn" href="/JosephDeville-Resume.pdf" download="JosephDeville-Resume.pdf">Resume PDF</a>
+        <div>
+          <p class="kicker">GTM Engineer · Houston · Remote</p>
+          <h1>I build the systems <em>a sales team runs on.</em></h1>
+          <p class="lede">A public signal becomes a scored account, a Slack ping, one Salesforce owner, and a sentence to open the call. That is the morning a BDR actually uses.</p>
+          <div class="hero-actions">
+            <a class="btn btn-orange" href="#loop">Watch one account move</a>
+            <a class="btn" href="/JosephDeville-Resume.pdf" download="JosephDeville-Resume.pdf">Resume PDF</a>
+          </div>
         </div>
+        <img class="hero-shot" src="/assets/joseph-deville.jpg" alt="Joseph DeVille" width="352" height="352">
       </section>
 
       <section class="metrics" aria-label="Confirmed production numbers">
@@ -63,7 +67,7 @@
         </div>
         <div>
           <strong>10k+</strong>
-          <span>Leads scored</span>
+          <span>Leads scored via waterfalls</span>
         </div>
         <div>
           <strong>40%</strong>
@@ -71,14 +75,78 @@
         </div>
       </section>
 
-      <section id="loop" class="section">
+      <div class="with" aria-label="Builds with">
+        <span>HubSpot</span>
+        <span>Salesforce</span>
+        <span>Clay</span>
+        <span>Slack</span>
+        <span>Gong</span>
+        <span>Python</span>
+        <span>TypeScript</span>
+        <span>n8n</span>
+        <span>LangChain</span>
+        <span>Marketo</span>
+      </div>
+
+      <section id="loop" class="section arch">
         <span id="systems" hidden></span>
-        <p class="kicker">What I actually ship</p>
+        <p class="kicker">What I run</p>
+        <h2>One loop, six systems.</h2>
+        <p class="section-lead">Same path every morning. Click a box to open the walkthrough or case study.</p>
+        <ol class="arch-flow">
+          <li>
+            <a href="#step-lists">
+              <span class="n">01</span>
+              <strong>Lists</strong>
+              <small>Clay waterfalls with a why-today on the row.</small>
+            </a>
+          </li>
+          <li>
+            <a href="#step-slack">
+              <span class="n">02</span>
+              <strong>Slack</strong>
+              <small>Next action in the channel already open.</small>
+            </a>
+          </li>
+          <li>
+            <a href="#step-routing">
+              <span class="n">03</span>
+              <strong>Route</strong>
+              <small>Suppressions first. Any fail stops the write.</small>
+            </a>
+          </li>
+          <li>
+            <a href="#step-crm">
+              <span class="n">04</span>
+              <strong>CRM</strong>
+              <small>One Salesforce / HubSpot owner.</small>
+            </a>
+          </li>
+          <li>
+            <a href="#step-report">
+              <span class="n">05</span>
+              <strong>Report</strong>
+              <small>Closed-lost is a claim until Gong is checked.</small>
+            </a>
+          </li>
+          <li>
+            <a href="#step-prep">
+              <span class="n">06</span>
+              <strong>Call</strong>
+              <small>Trigger, first sentence, likely objections.</small>
+            </a>
+          </li>
+        </ol>
+        <p class="arch-caption">Signal → Slack → owner → CRM → evidence → first sentence</p>
+      </section>
+
+      <section id="stack" class="section">
+        <p class="kicker">The stack, top to bottom</p>
         <h2>One account, six systems, one owner.</h2>
-        <p class="section-lead">This is Lumenwell Labs, synthetic, the same sample used in the walkthroughs. Production at Cortex ran this loop for BDRs every morning. Click a step to open the full walkthrough.</p>
+        <p class="section-lead">Lumenwell Labs is synthetic, the same sample used in the walkthroughs. Production at Cortex ran this loop for BDRs every morning.</p>
 
         <ol class="flow">
-          <li>
+          <li id="step-lists">
             <div class="step-meta">
               <div class="num">01 · Lists</div>
               <h3>Signal list building</h3>
@@ -107,7 +175,7 @@
             </a>
           </li>
 
-          <li>
+          <li id="step-slack">
             <div class="step-meta">
               <div class="num">02 · Slack</div>
               <h3>Slack agents</h3>
@@ -134,7 +202,7 @@
             </a>
           </li>
 
-          <li>
+          <li id="step-routing">
             <div class="step-meta">
               <div class="num">03 · Routing</div>
               <h3>Lead routing</h3>
@@ -153,7 +221,7 @@
             </a>
           </li>
 
-          <li>
+          <li id="step-crm">
             <div class="step-meta">
               <div class="num">04 · CRM</div>
               <h3>Salesforce + HubSpot</h3>
@@ -179,7 +247,7 @@
             </a>
           </li>
 
-          <li>
+          <li id="step-report">
             <div class="step-meta">
               <div class="num">05 · Reporting</div>
               <h3>Reporting automation</h3>
@@ -203,7 +271,7 @@
             </a>
           </li>
 
-          <li>
+          <li id="step-prep">
             <div class="step-meta">
               <div class="num">06 · Call prep</div>
               <h3>BDR / SDR call prep</h3>
@@ -220,33 +288,76 @@
         <p class="also">Also in this loop: <a href="/demo/">Deep Research + Hermes</a> (the full pre-call packet) · <a href="/demo/se-request/">SE request routing</a> · <a href="/builds/">more builds</a></p>
       </section>
 
-      <section class="section" aria-labelledby="proof-title">
-        <p class="kicker">Confirmed numbers only</p>
-        <h2 id="proof-title">This is not a concept site.</h2>
-        <p class="section-lead">The loop above is how Cortex BDRs got a queue. The numbers are from a leadership ops memo, Rainforest sending work, and self-sourced consulting.</p>
+      <section id="work" class="section">
+        <p class="kicker">Selected work</p>
+        <h2>Three builds that changed the morning.</h2>
+        <p class="section-lead">Confirmed numbers only. The loop above is how Cortex BDRs got a queue.</p>
         <div class="proof">
           <article>
-            <p class="kicker">Cortex</p>
-            <h3>$1.57M across 17 builds</h3>
-            <p>First in-house GTM engineer. Hermes pre-call briefs, daily signal-driven BDR queues, Slack SE routing, Clay waterfalls into Salesforce / HubSpot / Marketo.</p>
+            <div>
+              <p class="kicker">01 · Cortex</p>
+              <h3>$1.57M across 17 builds</h3>
+              <p>First in-house GTM engineer. Hermes pre-call briefs, daily signal-driven BDR queues, Slack SE routing, Clay waterfalls into Salesforce / HubSpot / Marketo.</p>
+            </div>
+            <div class="col">
+              <h4>Why it exists</h4>
+              <p>BDRs started from a static Salesforce export. By the time a row was worked, the hiring or stack change was cold.</p>
+            </div>
+            <div class="col">
+              <h4>How it works</h4>
+              <p>Daily waterfalls score the hypothesis, Slack carries the next action, routing refuses a dirty CRM write, Hermes writes the first sentence.</p>
+            </div>
+            <div class="col">
+              <h4>What changed</h4>
+              <p>Leadership ops memo: $1.57M influenced pipeline across 17 production builds. 10k+ leads scored.</p>
+            </div>
           </article>
           <article>
-            <p class="kicker">Rainforest QA</p>
-            <h3>40% drop in hard bounces</h3>
-            <p>Unified bounce suppression across MAPs and receiver-specific throttling. QA agents cut manual testing time 40% in the same period.</p>
+            <div>
+              <p class="kicker">02 · Rainforest QA</p>
+              <h3>40% drop in hard bounces</h3>
+              <p>Unified bounce suppression across MAPs and receiver-specific throttling. QA agents cut manual testing time 40% in the same period.</p>
+            </div>
+            <div class="col">
+              <h4>Why it exists</h4>
+              <p>A bounce in one sender kept getting mailed from another. Reputation was on a short path to blocklists.</p>
+            </div>
+            <div class="col">
+              <h4>How it works</h4>
+              <p>One suppression source of truth, per-mailbox caps, receiver pacing, SPF / DKIM / DMARC locked before volume.</p>
+            </div>
+            <div class="col">
+              <h4>What changed</h4>
+              <p>Hard bounces down 40%. Sender reputation recovered inside the quarter.</p>
+            </div>
           </article>
           <article>
-            <p class="kicker">Anchor Browser &amp; Crux</p>
-            <h3>22-mailbox outbound + kill rules</h3>
-            <p>Landed both via own outbound. Five-domain pools, ~89% scanner-click filter, HubSpot reply ~1.7–1.9%, kill at 500 sends.</p>
+            <div>
+              <p class="kicker">03 · Anchor Browser &amp; Crux</p>
+              <h3>22-mailbox outbound + kill rules</h3>
+              <p>Landed both via own outbound. Five-domain pools, ~89% scanner-click filter, HubSpot reply ~1.7–1.9%, kill at 500 sends.</p>
+            </div>
+            <div class="col">
+              <h4>Why it exists</h4>
+              <p>Consulting pipeline had to be sourced without burning domains. Then the same motion had to run in production for the client.</p>
+            </div>
+            <div class="col">
+              <h4>How it works</h4>
+              <p>22 mailboxes across 5 domains, 55+ microsegments, scanner-click filter, kill rule at 500 sends under 0.5% positive reply.</p>
+            </div>
+            <div class="col">
+              <h4>What changed</h4>
+              <p>Both engagements started from this outbound. Reply quality was measurable by microsegment in HubSpot.</p>
+            </div>
           </article>
         </div>
       </section>
 
-      <section id="experience" class="section">
-        <p class="kicker">Why the systems look like this</p>
-        <h2>IT, then an SDR bag, then GTM engineering.</h2>
-        <p class="section-lead">I build for the seat I sat in. Full resume is the PDF.</p>
+      <section id="path" class="section">
+        <span id="experience" hidden></span>
+        <p class="kicker">Path</p>
+        <h2>Why the systems work: I sat in the seat first.</h2>
+        <p class="section-lead">IT, then an SDR bag, then GTM engineering. Full resume is the PDF.</p>
         <ol class="jobs">
           <li>
             <h3>Cortex <span>· GTM Engineer</span></h3>
@@ -276,6 +387,50 @@
         </ol>
       </section>
 
+      <section id="tools" class="section">
+        <p class="kicker">Tools</p>
+        <h2>Hands-on, in production.</h2>
+        <p class="section-lead">Not a logo wall. The stack the loop above actually writes to.</p>
+        <div class="tool-grid">
+          <div>
+            <h3>CRM &amp; platform</h3>
+            <ul>
+              <li>Salesforce</li>
+              <li>HubSpot</li>
+              <li>Marketo</li>
+              <li>Gong</li>
+            </ul>
+          </div>
+          <div>
+            <h3>GTM stack</h3>
+            <ul>
+              <li>Clay</li>
+              <li>Slack</li>
+              <li>n8n</li>
+              <li>Smartlead / Instantly</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Code &amp; data</h3>
+            <ul>
+              <li>Python</li>
+              <li>TypeScript</li>
+              <li>SQL</li>
+              <li>LangChain / CrewAI</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Practice</h3>
+            <ul>
+              <li>Lead routing &amp; scoring</li>
+              <li>Deliverability</li>
+              <li>Closed-lost analysis</li>
+              <li>Call prep for BDRs</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section id="about" class="section">
         <div class="about-grid">
           <div>
@@ -299,9 +454,9 @@
                 <div class="when">GTM Engineer · Houston, TX</div>
               </div>
             </div>
-            <h3>Let’s talk GTM systems</h3>
+            <h3>If the revenue team needs someone who can build it and run it.</h3>
             <p>US Central, remote B2B SaaS. Full-time roles and select GTM / agent infrastructure builds.</p>
-            <a class="btn btn-solid btn-wide" href="mailto:josephdeville523@gmail.com">Email josephdeville523@gmail.com</a>
+            <a class="btn btn-orange btn-wide" href="mailto:josephdeville523@gmail.com">Email josephdeville523@gmail.com</a>
             <div class="contact-row">
               <button type="button" class="btn" data-copy-email="josephdeville523@gmail.com"><span class="copy-label">Copy email</span></button>
               <a class="btn" href="/JosephDeville-Resume.pdf" download="JosephDeville-Resume.pdf">Download PDF</a>
@@ -318,9 +473,13 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div>Joseph DeVille · Houston, TX</div>
+      <a class="studio" href="/">
+        <img src="/assets/gtm-works-of-art-logo.webp" alt="">
+        Joseph DeVille · Houston, TX
+      </a>
       <nav aria-label="Footer">
         <a href="#loop">The loop</a>
+        <a href="#work">Work</a>
         <a href="/case-studies/">Case studies</a>
         <a href="/builds/">More builds</a>
         <a href="/demo/">Hermes</a>
