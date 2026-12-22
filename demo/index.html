@@ -266,6 +266,17 @@
   }
   .page-footer a { color: rgba(255,255,255,.7); text-decoration: none; }
   .page-footer a:hover { color: #fff; }
+  .other-demos { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 28px; }
+  .other-demos a {
+    font-size: 12px;
+    color: rgba(255,255,255,.7);
+    text-decoration: none;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 6px 12px;
+  }
+  .other-demos a:hover { color: #fff; border-color: rgba(255,255,255,.3); }
+  .other-demos a.here { background: var(--fg); color: #171717; }
 </style>
 </head>
 <body>
@@ -273,28 +284,28 @@
 <header class="site-header">
   <a class="brand" href="/"><img src="/assets/joseph-deville.jpg" alt="Joseph DeVille"><span>Joseph DeVille</span></a>
   <nav class="site-nav">
-    <a href="/#work">Work</a>
-    <a href="/#architecture">Architecture</a>
-    <a href="/#experience">Experience</a>
+    <a href="/#systems">Systems</a>
     <a href="/case-studies/">Case studies</a>
-    <a class="current" href="/demo/">Demo</a>
     <a href="/#about">About</a>
   </nav>
   <a class="nav-cta" href="/JosephDeville-Resume.pdf" target="_blank" rel="noopener">Resume PDF</a>
 </header>
 <div class="wrap">
-  <div class="page-kicker">Interactive walkthrough</div>
+  <div class="page-kicker">Research walkthrough · not one of the six systems</div>
   <h1 class="page-title">Deep Research + Hermes</h1>
   <p class="page-sub">Three pre-loaded prospects. Walk through the agent output. Built by Joseph DeVille.</p>
 
-  <p class="page-sub" style="margin-top:-12px">Other Cortex walkthroughs:
-    <a href="/demo/lead-routing/" style="color:rgba(255,255,255,.8)">Lead routing</a> ·
-    <a href="/demo/crm/" style="color:rgba(255,255,255,.8)">Salesforce + HubSpot</a> ·
-    <a href="/demo/call-prep/" style="color:rgba(255,255,255,.8)">Call prep</a> ·
-    <a href="/demo/se-request/" style="color:rgba(255,255,255,.8)">SE request</a> ·
-    <a href="/demo/closed-lost/" style="color:rgba(255,255,255,.8)">Closed-lost</a> ·
-    <a href="/demo/slack-assistant/" style="color:rgba(255,255,255,.8)">Slack assistant</a>
-  </p>
+  <div class="other-demos" aria-label="Six GTM systems">
+    <a href="/#systems">All six</a>
+    <a href="/case-studies/#cs-02">1 Lists</a>
+    <a href="/demo/slack-assistant/">2 Slack</a>
+    <a href="/demo/lead-routing/">3 Routing</a>
+    <a href="/demo/crm/">4 CRM</a>
+    <a href="/demo/closed-lost/">5 Reporting</a>
+    <a href="/demo/call-prep/">6 Call prep</a>
+    <a href="/demo/" class="here">Hermes</a>
+    <a href="/demo/se-request/">SE request</a>
+  </div>
 
   <div class="intro">
     <p><strong>What it is.</strong> A walkthrough of research and outbound for one meeting. Static on purpose. No live model.</p>
@@ -632,7 +643,7 @@ Joe</div>
   <footer class="page-footer">
     <div>Output is representative of Deep Research + Hermes at Cortex. No live company data. <a href="/case-studies/">Case studies</a></div>
     <div>
-      <a href="/">Work</a>
+      <a href="/#systems">Systems</a>
       · <a href="/demo/lead-routing/">Lead routing</a>
       · <a href="/demo/crm/">Salesforce + HubSpot</a>
       · <a href="/demo/call-prep/">Call prep</a>
