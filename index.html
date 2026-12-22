@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css?v=sys1">
+  <link rel="stylesheet" href="/css/site.css?v=sys3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -113,27 +113,30 @@
                 <span class="layer">Sense</span>
                 <h3>List building</h3>
               </header>
-              <div class="ui">
-                <div class="ui-label">Morning waterfall · today</div>
-                <div class="rows">
-                  <div class="row">
+              <div class="app clay">
+                <div class="app-bar"><i></i><i></i><i></i> Clay · morning waterfall</div>
+                <div class="clay-row hot">
+                  <span class="ring">91</span>
+                  <div>
                     <b>Lumenwell Labs</b>
-                    <span class="score">91</span>
-                    <span class="trigger">Hiring · Staff Backend · 11h</span>
+                    <span class="chip hire">Hiring · 11h</span>
                   </div>
-                  <div class="row">
+                </div>
+                <div class="clay-row">
+                  <span class="ring">88</span>
+                  <div>
                     <b>Northwind Payments</b>
-                    <span class="score">88</span>
-                    <span class="trigger">Stack · Snowflake on job reqs</span>
+                    <span class="chip stack">Snowflake</span>
                   </div>
-                  <div class="row">
+                </div>
+                <div class="clay-row">
+                  <span class="ring mid">74</span>
+                  <div>
                     <b>Harborline Analytics</b>
-                    <span class="score">74</span>
-                    <span class="trigger">Series B closed this week</span>
+                    <span class="chip fund">Series B</span>
                   </div>
                 </div>
               </div>
-              <p class="cell-io"><b>In</b> job reqs, stack, funding <span>→</span> <b>Out</b> scored row + why-today</p>
             </a>
           </li>
 
@@ -144,7 +147,7 @@
                 <span class="layer">Route</span>
                 <h3>Slack agents</h3>
               </header>
-              <div class="ui slack">
+              <div class="app slack">
                 <div class="slack-side">
                   <strong>GTM workspace</strong>
                   <div># pipeline-alerts</div>
@@ -156,13 +159,11 @@
                     <div class="av">H</div>
                     <div>
                       <div class="who">Hermes <span>7:12 AM</span></div>
-                      <p>Lumenwell Labs posted Staff Backend Engineer (Python) 11 hours ago. Fit 91. Jordan — this is yours.</p>
-                      <div class="quote">Trigger: hiring. No open opp. No sequence. Owner empty until routing clears CRM.</div>
+                      <p>Lumenwell posted Staff Backend 11h ago. Fit 91. Jordan — this is yours.</p>
                     </div>
                   </div>
                 </div>
               </div>
-              <p class="cell-io"><b>In</b> scored row <span>→</span> <b>Out</b> next action in the channel already open</p>
             </a>
           </li>
 
@@ -173,17 +174,25 @@
                 <span class="layer">Route</span>
                 <h3>Lead routing</h3>
               </header>
-              <div class="ui">
-                <div class="ui-label">Hard suppression · Salesforce + HubSpot</div>
-                <div class="gates">
-                  <div class="gate"><span>Active sequence</span><span class="pill">CLEAR</span></div>
-                  <div class="gate"><span>Existing customer</span><span class="pill">CLEAR</span></div>
-                  <div class="gate"><span>Closed-lost last 90 days</span><span class="pill">CLEAR</span></div>
-                  <div class="gate"><span>Owned by another AE</span><span class="pill">CLEAR</span></div>
+              <div class="app router">
+                <div class="app-bar"><i></i><i></i><i></i> Router · hard gates</div>
+                <ul class="lights">
+                  <li><i></i> Sequence</li>
+                  <li><i></i> Customer</li>
+                  <li><i></i> Closed-lost</li>
+                  <li><i></i> Other AE</li>
+                </ul>
+                <div class="pass">
+                  <span class="stamp">PASS</span>
+                  <div class="assignee">
+                    <span class="av">JB</span>
+                    <div>
+                      <b>Jordan Blake</b>
+                      <small>BDR · Mid-Market West</small>
+                    </div>
+                  </div>
                 </div>
-                <div class="owner">Territory owner <span>→</span> <b>Jordan Blake · BDR, Mid-Market West</b></div>
               </div>
-              <p class="cell-io"><b>In</b> Slack ping <span>→</span> <b>Out</b> owner, or the write stops</p>
             </a>
           </li>
 
@@ -194,24 +203,19 @@
                 <span class="layer">Record</span>
                 <h3>Salesforce + HubSpot</h3>
               </header>
-              <div class="ui">
-                <div class="ui-label">Identity resolution · sample IDs</div>
-                <div class="split-ui">
-                  <div>
-                    <h4>Salesforce</h4>
-                    <p>Lead queue row</p>
-                    <p><span>Why-today</span> hiring · Staff Backend</p>
-                    <p><span>Owner</span> Jordan Blake</p>
-                  </div>
-                  <div>
-                    <h4>HubSpot</h4>
-                    <p>Contact owner stamped</p>
-                    <p><span>Task</span> morning follow-up</p>
-                    <p><span>Sequence</span> not auto-enrolled</p>
-                  </div>
+              <div class="app twin">
+                <div class="win sfdc">
+                  <div class="win-bar">Salesforce</div>
+                  <p><span>Why-today</span> hiring · Staff Backend</p>
+                  <p><span>Owner</span> Jordan Blake</p>
                 </div>
+                <div class="win hs">
+                  <div class="win-bar">HubSpot</div>
+                  <p><span>Task</span> morning follow-up</p>
+                  <p><span>Sequence</span> not auto-enrolled</p>
+                </div>
+                <p class="match-bar">One match · human still enrolls</p>
               </div>
-              <p class="cell-io"><b>In</b> gated owner <span>→</span> <b>Out</b> one match, human still enrolls</p>
             </a>
           </li>
 
@@ -222,22 +226,14 @@
                 <span class="layer">Learn</span>
                 <h3>Reporting</h3>
               </header>
-              <div class="ui">
-                <div class="ui-label">Harborline Analytics · closed lost</div>
-                <div class="split-ui">
-                  <div>
-                    <h4>CRM claim</h4>
-                    <p>Budget / no budget this year</p>
-                    <p><span>Stage</span> Proposal / negotiation</p>
-                  </div>
-                  <div>
-                    <h4>Call evidence</h4>
-                    <p>Champion no-showed the last two Gongs.</p>
-                    <p><span>Next</span> Slack brief to deal desk</p>
-                  </div>
+              <div class="app gong">
+                <div class="app-bar"><i></i><i></i><i></i> Harborline · closed lost</div>
+                <p class="claim">CRM claim <b>no budget this year</b></p>
+                <div class="wave" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
                 </div>
+                <p class="mismatch">Gong · champion no-showed the last two calls</p>
               </div>
-              <p class="cell-io"><b>In</b> closed-lost reason <span>→</span> <b>Out</b> claim vs Gong, written back</p>
             </a>
           </li>
 
@@ -248,12 +244,18 @@
                 <span class="layer">Learn</span>
                 <h3>Call prep</h3>
               </header>
-              <div class="ui talk">
-                <div class="ui-label">Queue card · Jordan Blake</div>
-                <p class="open">“Elena — you posted Staff Backend Engineer yesterday. We usually get pulled in when that hire is covering a Snowflake backlog the current team can’t clear.”</p>
-                <p class="meta">Persona: technical, decisive VP Eng. Hang-up risk: feature dump. CRM: no open opp, no sequence.</p>
+              <div class="app dial">
+                <div class="app-bar"><i></i><i></i><i></i> Queue · Jordan Blake</div>
+                <div class="person">
+                  <span class="av">EV</span>
+                  <div>
+                    <b>Elena Voss</b>
+                    <small>VP Eng · Lumenwell Labs</small>
+                  </div>
+                  <span class="chip hire">Hiring</span>
+                </div>
+                <p class="script">“Elena — you posted Staff Backend yesterday. We get pulled in when that hire is covering a Snowflake backlog.”</p>
               </div>
-              <p class="cell-io"><b>In</b> trigger + owner <span>→</span> <b>Out</b> first sentence, likely objections</p>
             </a>
           </li>
         </ol>
