@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>if (location.hostname.endsWith('.workers.dev')) location.replace('https://josephdeville.com' + location.pathname + location.search + location.hash);</script>
   <title>Joseph DeVille · GTM Engineer</title>
-  <meta name="description" content="Joseph DeVille builds the six GTM systems that get a public signal to a named owner: lists, Slack, routing, Salesforce and HubSpot, reporting, and call prep.">
+  <meta name="description" content="Joseph DeVille builds the production GTM stack between a market signal and a rep’s next action: scored lists, Slack agents, Salesforce and HubSpot write-back, reporting, and call prep.">
   <link rel="canonical" href="https://josephdeville.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://josephdeville.com/">
   <meta property="og:title" content="Joseph DeVille · GTM Engineer">
-  <meta property="og:description" content="Six GTM systems: lists, Slack, routing, Salesforce and HubSpot, reporting, and call prep.">
-  <meta property="og:image" content="https://josephdeville.com/assets/hermes.jpg">
+  <meta property="og:description" content="The production stack between a market signal and a rep’s next action. Cortex: $1.57M pipeline influence across 17 builds.">
+  <meta property="og:image" content="https://josephdeville.com/assets/thumbs/hermes.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
   <link rel="icon" href="/assets/favicon.png" type="image/png">
@@ -46,13 +46,58 @@
         <div>
           <p class="kicker">Houston, TX · Remote · B2B SaaS</p>
           <h1>Joseph DeVille</h1>
-          <p class="lede">GTM Engineer. I build the six systems that get a public signal to a named owner: lists, Slack, routing, Salesforce and HubSpot, reporting, and call prep.</p>
+          <p class="role">GTM Engineer — I build the stack between a market signal and a rep’s next action.</p>
+          <p class="lede">Not a dashboard. Not Zapier glue. A daily scored list, a Slack next-action, one Salesforce / HubSpot owner, and a talk track before the call. That loop ran in production at Cortex across 17 builds credited with $1.57M in pipeline influence.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#best">What I’m best at</a>
+            <a class="btn" href="/JosephDeville-Resume.pdf" download="JosephDeville-Resume.pdf">Resume PDF</a>
+          </div>
         </div>
-        <div class="hero-actions">
-          <a class="btn btn-solid" href="#systems">The six systems</a>
-          <a class="btn" href="/JosephDeville-Resume.pdf" download="JosephDeville-Resume.pdf">Resume PDF</a>
+        <figure class="hero-visual">
+          <a href="/demo/">
+            <img src="/assets/thumbs/hermes.jpg" alt="Deep Research + Hermes pre-call packet: firm signals, attendee profile, and persona read for a Head of Operations" width="1600" height="618" fetchpriority="high">
+          </a>
+          <figcaption>Deep Research + Hermes — the pre-call packet a BDR opens 30 minutes before the meeting.</figcaption>
+        </figure>
+      </section>
+
+      <section id="best" class="section section-tight">
+        <p class="kicker">What I do best</p>
+        <h2>Three things a GTM team actually feels</h2>
+        <p class="section-lead">I came up through IT, then an SDR bag at Jamf, then RevOps. I build the surfaces reps already live in — Slack and CRM — not another tool they ignore.</p>
+        <div class="best">
+          <a href="/case-studies/#cs-02">
+            <img src="/assets/thumbs/lists.jpg" alt="Scored Airwallex account card with a 5/5 fit score and the hiring signal that put it on the list" width="1600" height="348">
+            <div>
+              <h3>Lists BDRs work tomorrow</h3>
+              <p>Live hiring, funding, and stack signals — scored, suppressed against CRM, and queued. 10,000+ leads at Cortex. Not a static Salesforce export.</p>
+            </div>
+          </a>
+          <a href="/demo/slack-assistant/">
+            <img src="/assets/thumbs/slack.jpg" alt="Hermes Cortex Slack thread in #gtm-assist briefing an account before a CSM sync" width="1600" height="691">
+            <div>
+              <h3>Next action in Slack</h3>
+              <p>Hermes Cortex lives in the channel the team already has open: account prep, deal risk, morning nudges. No extra tab.</p>
+            </div>
+          </a>
+          <a href="/demo/crm/">
+            <img src="/assets/thumbs/crm.jpg" alt="Salesforce and HubSpot identity match for a sample account, gated fields only" width="1600" height="508">
+            <div>
+              <h3>One owner in both CRMs</h3>
+              <p>Clay write-back into Salesforce and HubSpot. One match, gated fields, a human still enrolls the sequence. Never auto-enroll.</p>
+            </div>
+          </a>
         </div>
       </section>
+
+      <ol class="loop" aria-label="How a lead moves">
+        <li><a href="/case-studies/#cs-02"><span class="num">01</span><strong>Signal</strong></a></li>
+        <li><a href="/demo/slack-assistant/"><span class="num">02</span><strong>Slack</strong></a></li>
+        <li><a href="/demo/lead-routing/"><span class="num">03</span><strong>Route</strong></a></li>
+        <li><a href="/demo/crm/"><span class="num">04</span><strong>CRM</strong></a></li>
+        <li><a href="/demo/closed-lost/"><span class="num">05</span><strong>Report</strong></a></li>
+        <li><a href="/demo/call-prep/"><span class="num">06</span><strong>Call</strong></a></li>
+      </ol>
 
       <section class="metrics" aria-label="Confirmed production numbers">
         <div>
@@ -74,86 +119,92 @@
       </section>
 
       <section id="systems" class="section">
-        <p class="kicker">Start here</p>
-        <h2>Six GTM systems</h2>
-        <p class="section-lead">How a lead moves from a public signal to a named owner. Click a row. Walkthroughs are static samples — no live CRM, no secrets.</p>
-        <ol class="systems">
+        <p class="kicker">The six systems · click any card</p>
+        <h2>How that loop is built</h2>
+        <p class="section-lead">Walkthroughs are static samples — no live CRM, no secrets. Same chrome as production, synthetic accounts.</p>
+        <ol class="system-grid">
           <li>
             <a href="/case-studies/#cs-02">
-              <span class="num">01</span>
-              <div>
+              <img src="/assets/thumbs/lists.jpg" alt="" width="1600" height="348" loading="lazy">
+              <div class="system-body">
+                <span class="num">01</span>
                 <h3>Signal list building</h3>
                 <span class="lbl">What it is</span>
                 <p class="what">Daily Clay waterfalls that replaced static Salesforce account lists for BDRs.</p>
                 <span class="lbl">What it does</span>
                 <p class="does">Scores 10,000+ leads on hiring, funding, and stack signals, and attaches why this account showed up today.</p>
+                <span class="go">Case study →</span>
               </div>
-              <span class="go">Case study →</span>
             </a>
           </li>
           <li>
             <a href="/demo/slack-assistant/">
-              <span class="num">02</span>
-              <div>
+              <img src="/assets/thumbs/slack.jpg" alt="" width="1600" height="691" loading="lazy">
+              <div class="system-body">
+                <span class="num">02</span>
                 <h3>Slack agents</h3>
                 <span class="lbl">What it is</span>
                 <p class="what">Hermes Cortex: App Home, request modals, morning and evening nudges inside Slack.</p>
                 <span class="lbl">What it does</span>
                 <p class="does">Reads pipeline signals and returns next-best actions in the channel the team already uses.</p>
+                <span class="go">Walkthrough →</span>
               </div>
-              <span class="go">Walkthrough →</span>
             </a>
           </li>
           <li>
             <a href="/demo/lead-routing/">
-              <span class="num">03</span>
-              <div>
+              <img src="/assets/thumbs/routing.jpg" alt="" width="1600" height="508" loading="lazy">
+              <div class="system-body">
+                <span class="num">03</span>
                 <h3>Lead routing</h3>
                 <span class="lbl">What it is</span>
                 <p class="what">The gate between a scored list and one Salesforce / HubSpot owner.</p>
                 <span class="lbl">What it does</span>
                 <p class="does">Suppresses customers, active sequences, and closed-lost, then writes a single owner. Never auto-enrolls.</p>
+                <span class="go">Walkthrough →</span>
               </div>
-              <span class="go">Walkthrough →</span>
             </a>
           </li>
           <li>
             <a href="/demo/crm/">
-              <span class="num">04</span>
-              <div>
+              <img src="/assets/thumbs/crm.jpg" alt="" width="1600" height="508" loading="lazy">
+              <div class="system-body">
+                <span class="num">04</span>
                 <h3>Salesforce + HubSpot</h3>
                 <span class="lbl">What it is</span>
                 <p class="what">Clay waterfall write-back into both CRMs. There is no public HubSpot agent repo.</p>
                 <span class="lbl">What it does</span>
                 <p class="does">Matches one account across systems and stamps only gated fields. Sequence enrollment stays a human action.</p>
+                <span class="go">Walkthrough →</span>
               </div>
-              <span class="go">Walkthrough →</span>
             </a>
           </li>
           <li>
             <a href="/demo/closed-lost/">
-              <span class="num">05</span>
-              <div>
+              <img src="/assets/thumbs/reporting.jpg" alt="" width="1600" height="508" loading="lazy">
+              <div class="system-body">
+                <span class="num">05</span>
                 <h3>Reporting automation</h3>
                 <span class="lbl">What it is</span>
                 <p class="what">Closed-lost forensics plus the Forecast Evidence Engine: CRM claims versus call evidence.</p>
                 <span class="lbl">What it does</span>
                 <p class="does">Compares the AE’s lost reason with who actually showed up on Gong, then posts a Slack brief.</p>
+                <span class="go">Walkthrough →</span>
               </div>
-              <span class="go">Walkthrough →</span>
             </a>
           </li>
           <li>
             <a href="/demo/call-prep/">
-              <span class="num">06</span>
-              <div>
+              <img src="/assets/thumbs/call-prep.jpg" alt="" width="1600" height="508" loading="lazy">
+              <div class="system-body">
+                <span class="num">06</span>
                 <h3>BDR/SDR call prep</h3>
                 <span class="lbl">What it is</span>
                 <p class="what">Pre-call packet from Hermes and the BDR feed. Not a hosted dialer — none is public on this GitHub.</p>
                 <span class="lbl">What it does</span>
                 <p class="does">Gives the rep the trigger, a first sentence, likely objections, and a place to log the outcome.</p>
+                <span class="go">Walkthrough →</span>
               </div>
-              <span class="go">Walkthrough →</span>
             </a>
           </li>
         </ol>
