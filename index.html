@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css?v=sys4">
+  <link rel="stylesheet" href="/css/site.css?v=sys5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -107,38 +107,53 @@
 
         <ol class="board">
           <li>
-            <a class="cell" id="step-lists" href="https://neo-signal-engine.vercel.app/" target="_blank" rel="noopener">
+            <article class="cell" id="step-lists">
               <header class="cell-head">
                 <span class="n">01</span>
                 <span class="layer">Sense</span>
-                <span class="live">Live ↗</span>
                 <h3>List building</h3>
               </header>
-              <div class="app clay">
-                <div class="app-bar"><i></i><i></i><i></i> Clay · morning waterfall</div>
-                <div class="clay-row hot">
-                  <span class="ring">91</span>
-                  <div>
-                    <b>Lumenwell Labs</b>
-                    <span class="chip hire">Hiring · 11h</span>
-                  </div>
-                </div>
-                <div class="clay-row">
-                  <span class="ring">88</span>
-                  <div>
-                    <b>Northwind Payments</b>
-                    <span class="chip stack">Snowflake</span>
-                  </div>
-                </div>
-                <div class="clay-row">
-                  <span class="ring mid">74</span>
-                  <div>
-                    <b>Harborline Analytics</b>
-                    <span class="chip fund">Series B</span>
-                  </div>
+              <div class="app chain">
+                <div class="app-bar"><i></i><i></i><i></i> Clay · chained workflow</div>
+                <div class="flow">
+                  <a class="flow-pane" href="https://neo-signal-engine.vercel.app/" target="_blank" rel="noopener">
+                    <span class="flow-name">Intent Signal <em>Live ↗</em></span>
+                    <span class="clay-row hot">
+                      <span class="ring">91</span>
+                      <span>
+                        <b>Lumenwell Labs</b>
+                        <span class="chip hire">Hiring · 11h</span>
+                      </span>
+                    </span>
+                    <span class="clay-row">
+                      <span class="ring">88</span>
+                      <span>
+                        <b>Northwind Payments</b>
+                        <span class="chip stack">Snowflake</span>
+                      </span>
+                    </span>
+                  </a>
+                  <div class="flow-join" aria-hidden="true"><span>lookup</span></div>
+                  <a class="flow-pane list" href="/demo/intent-lists/" target="_blank" rel="noopener">
+                    <span class="flow-name">Dynamic List Builds <em>Live ↗</em></span>
+                    <span class="clay-row hot">
+                      <span class="dot"></span>
+                      <span>
+                        <b>Elena Voss</b>
+                        <span class="chip hire">VP Eng · Lumenwell</span>
+                      </span>
+                    </span>
+                    <span class="clay-row">
+                      <span class="dot"></span>
+                      <span>
+                        <b>Jordan Blake</b>
+                        <span class="chip fund">Owner · Mid-Market</span>
+                      </span>
+                    </span>
+                  </a>
                 </div>
               </div>
-            </a>
+            </article>
           </li>
 
           <li>
@@ -276,7 +291,7 @@
           <article>
             <span class="tag">Sense</span>
             <h3>Signal architecture</h3>
-            <p>Clay waterfalls replace a static Salesforce export. Score is the hypothesis. Why-today is attached to the row so the queue ages in hours, not weeks.</p>
+            <p>Intent Signal chains into Dynamic List Builds in one Clay workflow. Score is the hypothesis. Why-today rides with the row so the list is never a static export.</p>
             <p class="stack">Clay · scoring · enrichment</p>
             <a href="#step-lists">01 Lists →</a>
           </article>

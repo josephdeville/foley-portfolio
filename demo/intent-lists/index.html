@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <script>if (location.hostname.endsWith('.workers.dev')) location.replace('https://josephdeville.com' + location.pathname + location.search + location.hash);</script>
+  <title>Intent Signal → Dynamic List Builds · Joseph DeVille</title>
+  <meta name="description" content="Clay workflow that chains an Intent Signal table into Dynamic List Builds. Click a signal; the people list is looked up from that row.">
+  <link rel="canonical" href="https://josephdeville.com/demo/intent-lists/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://josephdeville.com/demo/intent-lists/">
+  <meta property="og:title" content="Intent Signal → Dynamic List Builds">
+  <meta property="og:description" content="One Clay workflow: Intent Signal looks up Dynamic List Builds. Synthetic sample.">
+  <meta property="og:image" content="https://josephdeville.com/assets/hermes.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="/favicon.ico" sizes="32x32">
+  <link rel="icon" href="/assets/favicon.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/site.css?v=sys5">
+  <style>
+    .workbook { margin: 1.4rem 0 2.4rem; background: var(--card); border: 1px solid var(--line); border-radius: 1rem; overflow: hidden; }
+    .wb-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem 0.85rem; padding: 0.7rem 0.95rem; background: #1c1814; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+    .wb-bar strong { color: var(--cream); font-weight: 500; }
+    .formula { margin: 0; padding: 0.55rem 0.95rem; background: #100e0c; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 0.78rem; color: #7ee0d2; }
+    .formula b { color: var(--orange); font-weight: 500; }
+    .chain-grid { display: grid; grid-template-columns: 1fr 1fr; min-height: 22rem; }
+    .table { display: flex; flex-direction: column; min-width: 0; }
+    .table + .table { border-left: 1px solid var(--line); }
+    .table h2 { margin: 0; padding: 0.55rem 0.85rem; font-family: var(--mono); font-size: 0.68rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--teal); border-bottom: 1px solid var(--line); }
+    .table.lists h2 { color: var(--orange); }
+    .intent-row, .list-row { display: flex; align-items: center; gap: 0.7rem; width: 100%; padding: 0.7rem 0.85rem; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: inherit; text-align: left; font: inherit; }
+    .intent-row { cursor: pointer; }
+    .intent-row:hover, .intent-row[aria-pressed="true"] { background: rgba(243, 100, 5, 0.1); }
+    .intent-row b, .list-row b { display: block; font-size: 0.92rem; }
+    .list-row { color: var(--cream); }
+    .list-row .why { display: block; margin-top: 0.15rem; color: var(--muted); font-size: 0.8rem; }
+    .hint { padding: 0.85rem 0.95rem 1.1rem; color: var(--muted); font-size: 0.88rem; }
+    .hint a { color: var(--orange); }
+    @media (max-width: 760px) {
+      .chain-grid { grid-template-columns: 1fr; }
+      .table + .table { border-left: 0; border-top: 1px solid var(--line); }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="brand" href="/">
+      <img class="mark" src="/assets/gtm-works-of-art-logo.webp" alt="GTM Works of Art">
+      <span class="who">Joseph DeVille</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        <li><a href="/#loop">System</a></li>
+        <li><a href="/#skills">Skills</a></li>
+        <li><a href="/#work">Proof</a></li>
+        <li><a href="/case-studies/">Case studies</a></li>
+      </ul>
+    </nav>
+    <div class="header-actions">
+      <a class="btn" href="/JosephDeville-Resume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="btn btn-solid" href="/#contact">Contact</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <header class="page-hero">
+        <p class="kicker">01 · Sense · live workbook</p>
+        <h1>Intent Signal chains into Dynamic List Builds.</h1>
+        <p class="lede">One Clay workflow, not a static Salesforce export. Click a signal. The people table is a lookup off that row. Synthetic sample — same Lumenwell account as the homepage.</p>
+      </header>
+
+      <div class="workbook" id="workbook">
+        <div class="wb-bar">
+          <strong>Clay</strong>
+          <span>Workbook · morning waterfall</span>
+          <span>lookup(Intent Signal.Company)</span>
+        </div>
+        <p class="formula" id="formula"><b>lookup</b> Intent Signal → Dynamic List Builds · Lumenwell Labs</p>
+        <div class="chain-grid">
+          <section class="table" aria-label="Intent Signal">
+            <h2>Intent Signal</h2>
+            <button type="button" class="intent-row" data-account="lumenwell" aria-pressed="true">
+              <span class="ring">91</span>
+              <span>
+                <b>Lumenwell Labs</b>
+                <span class="chip hire">Hiring · 11h</span>
+              </span>
+            </button>
+            <button type="button" class="intent-row" data-account="northwind" aria-pressed="false">
+              <span class="ring">88</span>
+              <span>
+                <b>Northwind Payments</b>
+                <span class="chip stack">Snowflake</span>
+              </span>
+            </button>
+            <button type="button" class="intent-row" data-account="harborline" aria-pressed="false">
+              <span class="ring mid">74</span>
+              <span>
+                <b>Harborline Analytics</b>
+                <span class="chip fund">Series B</span>
+              </span>
+            </button>
+          </section>
+          <section class="table lists" aria-label="Dynamic List Builds" id="lists">
+            <h2>Dynamic List Builds</h2>
+          </section>
+        </div>
+      </div>
+
+      <p class="hint">Intent Signal as a hosted scoring surface: <a href="https://neo-signal-engine.vercel.app/" target="_blank" rel="noopener">Neo signal engine ↗</a>. Back to <a href="/#step-lists">the loop</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <a class="studio" href="/">
+        <img src="/assets/gtm-works-of-art-logo.webp" alt="">
+        Joseph DeVille · Houston, TX
+      </a>
+      <nav aria-label="Footer">
+        <a href="/#loop">System</a>
+        <a href="/case-studies/">Case studies</a>
+        <a href="/demo/">Hermes</a>
+        <a href="/JosephDeville-Resume.pdf">Resume</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    const lists = {
+      lumenwell: [
+        { name: "Elena Voss", why: "VP Engineering · Staff Backend req is hers" },
+        { name: "Jordan Blake", why: "BDR owner · Mid-Market West" }
+      ],
+      northwind: [
+        { name: "Elena Voss", why: "Same ICP motion · Snowflake already on the stack" },
+        { name: "Priya Shah", why: "SE overlay if the stack conversation needs a POV" }
+      ],
+      harborline: [
+        { name: "Jordan Blake", why: "Owner · closed-lost is still a claim until Gong" },
+        { name: "Elena Voss", why: "Champion path if the Series B actually funds a buy" }
+      ]
+    };
+    const labels = {
+      lumenwell: "Lumenwell Labs",
+      northwind: "Northwind Payments",
+      harborline: "Harborline Analytics"
+    };
+    const listRoot = document.getElementById("lists");
+    const formula = document.getElementById("formula");
+
+    function paint(account) {
+      formula.innerHTML = "<b>lookup</b> Intent Signal → Dynamic List Builds · " + labels[account];
+      listRoot.querySelectorAll(".list-row").forEach((row) => row.remove());
+      lists[account].forEach((person) => {
+        const row = document.createElement("div");
+        row.className = "list-row";
+        row.innerHTML = "<span class=\"dot\"></span><span><b>" + person.name + "</b><span class=\"why\">" + person.why + "</span></span>";
+        listRoot.appendChild(row);
+      });
+    }
+
+    document.querySelectorAll(".intent-row").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".intent-row").forEach((other) => other.setAttribute("aria-pressed", "false"));
+        btn.setAttribute("aria-pressed", "true");
+        paint(btn.getAttribute("data-account"));
+      });
+    });
+
+    paint("lumenwell");
+  </script>
+</body>
+</html>
