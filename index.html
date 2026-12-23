@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css?v=sys7">
+  <link rel="stylesheet" href="/css/site.css?v=sys8">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -78,35 +78,43 @@
       <section id="loop" class="section machine">
         <span id="systems" hidden></span>
         <p class="kicker">The system</p>
-        <h2>One account through the whole loop.</h2>
-        <p class="section-lead">GTM engineering is systems work: inputs, control, state, feedback. Click a surface to open the walkthrough. Lumenwell Labs is the same synthetic sample used in the demos — production at Cortex ran this loop for BDRs every morning.</p>
+        <h2>Four layers. One closed loop.</h2>
+        <p class="section-lead">GTM engineering is systems work: inputs, control, state, feedback. Sense what moved. Route the next action. Record one owner. Learn from evidence. Tomorrow’s list is yesterday’s Gong. Lumenwell Labs is the synthetic sample — Cortex ran this loop for BDRs every morning.</p>
 
-        <div class="schematic" role="img" aria-label="Closed GTM loop. Public signals in, first sentence out, Gong evidence feeding the next morning.">
-          <div class="sch-io">
-            <span>In</span>
-            <strong>Public signals</strong>
-            <small>Hiring · stack · funding</small>
-          </div>
-          <div class="sch-arrow" aria-hidden="true">→</div>
-          <ol class="sch-steps">
-            <li><a href="#step-lists"><b>01</b> Score</a></li>
-            <li><a href="#step-slack"><b>02</b> Alert</a></li>
-            <li><a href="#step-routing"><b>03</b> Gate</a></li>
-            <li><a href="#step-crm"><b>04</b> Write</a></li>
-            <li><a href="#step-report"><b>05</b> Check</a></li>
-            <li><a href="#step-prep"><b>06</b> Open</a></li>
-          </ol>
-          <div class="sch-arrow" aria-hidden="true">→</div>
-          <div class="sch-io out">
-            <span>Out</span>
-            <strong>First sentence</strong>
-            <small>Trigger still on the card</small>
-          </div>
-          <p class="sch-learn"><span>Learn</span> Closed-lost is a claim until Gong is checked. That evidence writes back into tomorrow’s score.</p>
+        <div class="sys-loop" role="img" aria-label="Closed GTM loop. Sense feeds Route, Route feeds Record, Record feeds Learn, Learn writes back into Sense.">
+          <a class="sys-node sense" href="#layer-sense">
+            <span>Sense</span>
+            <strong>Inputs</strong>
+            <small>Signal → scored list</small>
+          </a>
+          <span class="sys-arr east" aria-hidden="true">→</span>
+          <a class="sys-node route" href="#layer-route">
+            <span>Route</span>
+            <strong>Control</strong>
+            <small>Alert → gate</small>
+          </a>
+          <span class="sys-arr south" aria-hidden="true">↓</span>
+          <span class="sys-hub" aria-hidden="true">↻</span>
+          <span class="sys-arr north" aria-hidden="true">↑</span>
+          <a class="sys-node learn" href="#layer-learn">
+            <span>Learn</span>
+            <strong>Feedback</strong>
+            <small>Gong → next score</small>
+          </a>
+          <span class="sys-arr west" aria-hidden="true">←</span>
+          <a class="sys-node record" href="#layer-record">
+            <span>Record</span>
+            <strong>State</strong>
+            <small>One CRM owner</small>
+          </a>
         </div>
 
-        <ol class="board">
-          <li>
+        <div class="sys-cols" id="skills">
+          <div class="sys-col" id="layer-sense">
+            <header class="sys-col-h sense">
+              <span>Sense</span>
+              <strong>Inputs</strong>
+            </header>
             <article class="cell" id="step-lists">
               <header class="cell-head">
                 <span class="n">01</span>
@@ -140,9 +148,13 @@
                 </div>
               </div>
             </article>
-          </li>
+          </div>
 
-          <li>
+          <div class="sys-col" id="layer-route">
+            <header class="sys-col-h route">
+              <span>Route</span>
+              <strong>Control</strong>
+            </header>
             <a class="cell" id="step-slack" href="/demo/slack-assistant/" target="_blank" rel="noopener">
               <header class="cell-head">
                 <span class="n">02</span>
@@ -168,9 +180,6 @@
                 </div>
               </div>
             </a>
-          </li>
-
-          <li>
             <a class="cell" id="step-routing" href="https://mitek-lead-to-pipeline.vercel.app/" target="_blank" rel="noopener">
               <header class="cell-head">
                 <span class="n">03</span>
@@ -198,9 +207,13 @@
                 </div>
               </div>
             </a>
-          </li>
+          </div>
 
-          <li>
+          <div class="sys-col" id="layer-record">
+            <header class="sys-col-h record">
+              <span>Record</span>
+              <strong>State</strong>
+            </header>
             <a class="cell" id="step-crm" href="https://dnsfilter-gtm-health-console.vercel.app/" target="_blank" rel="noopener">
               <header class="cell-head">
                 <span class="n">04</span>
@@ -223,9 +236,13 @@
                 </div>
               </div>
             </a>
-          </li>
+          </div>
 
-          <li>
+          <div class="sys-col" id="layer-learn">
+            <header class="sys-col-h learn">
+              <span>Learn</span>
+              <strong>Feedback</strong>
+            </header>
             <a class="cell" id="step-report" href="https://forecast-evidence-engine.vercel.app/" target="_blank" rel="noopener">
               <header class="cell-head">
                 <span class="n">05</span>
@@ -242,9 +259,6 @@
                 <p class="mismatch">Gong · champion no-showed the last two calls</p>
               </div>
             </a>
-          </li>
-
-          <li>
             <a class="cell" id="step-prep" href="https://jd-sanity-gtm-brief.netlify.app/" target="_blank" rel="noopener">
               <header class="cell-head">
                 <span class="n">06</span>
@@ -264,45 +278,9 @@
                 <p class="bubble">Staff Backend posted 11h ago.</p>
               </div>
             </a>
-          </li>
-        </ol>
-        <p class="also">Also on this loop: <a href="/demo/">Deep Research + Hermes</a> · <a href="/demo/se-request/">SE request routing</a> · <a href="/builds/">more builds</a></p>
-      </section>
-
-      <section id="skills" class="section">
-        <p class="kicker">GTM engineer skills</p>
-        <h2>Four layers. Same loop.</h2>
-        <p class="section-lead">A GTM engineer does not own a tool. They own the system that turns a public signal into a BDR’s first sentence — and writes evidence back so the next morning is better.</p>
-        <div class="layers">
-          <article>
-            <span class="tag">Sense</span>
-            <h3>Signal architecture</h3>
-            <p>Intent Signal chains into Dynamic List Builds in one Clay workflow. Score is the hypothesis. Why-today rides with the row so the list is never a static export.</p>
-            <p class="stack">Clay · scoring · enrichment</p>
-            <a href="#step-lists">01 Lists →</a>
-          </article>
-          <article>
-            <span class="tag">Route</span>
-            <h3>Orchestration &amp; control</h3>
-            <p>Slack is the action surface. Routing is the kill switch. A scored row does not hit a rep until CRM conflicts are clear. Any fail stops the write.</p>
-            <p class="stack">Slack · n8n · suppression</p>
-            <a href="#step-slack">02 Slack · 03 Route →</a>
-          </article>
-          <article>
-            <span class="tag">Record</span>
-            <h3>CRM architecture</h3>
-            <p>One Salesforce / HubSpot match, gated fields, a human still enrolls the sequence. There is no silent overwrite and no public HubSpot agent repo.</p>
-            <p class="stack">Salesforce · HubSpot · Marketo</p>
-            <a href="#step-crm">04 CRM →</a>
-          </article>
-          <article>
-            <span class="tag">Learn</span>
-            <h3>Evidence &amp; enablement</h3>
-            <p>Closed-lost is a claim until Gong is checked. Call prep uses the same trigger that scored the row. Feedback is what makes the loop a system.</p>
-            <p class="stack">Gong · SQL · call prep</p>
-            <a href="#step-report">05 Report · 06 Call →</a>
-          </article>
+          </div>
         </div>
+        <p class="also">Also on this loop: <a href="/demo/">Deep Research + Hermes</a> · <a href="/demo/se-request/">SE request routing</a> · <a href="/builds/">more builds</a></p>
       </section>
 
       <section id="work" class="section">
