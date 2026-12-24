@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <script>if (location.hostname.endsWith('.workers.dev')) location.replace('https://josephdeville.com' + location.pathname + location.search + location.hash);</script>
   <title>Joseph DeVille · GTM Engineer</title>
-  <meta name="description" content="Joseph DeVille designs GTM as a closed loop: public signal in, scored list, Slack next-action, one CRM owner, first sentence out. Cortex: $1.57M across 17 builds.">
+  <meta name="description" content="Joseph DeVille is a GTM Engineer. He builds the system that takes a buying signal, routes it to the right person, writes it into CRM, and learns from what happened next. Cortex: $1.57M across 17 builds.">
   <link rel="canonical" href="https://josephdeville.com/">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://josephdeville.com/">
   <meta property="og:title" content="Joseph DeVille · GTM Engineer">
-  <meta property="og:description" content="GTM as a closed loop. Cortex: $1.57M pipeline influence across 17 builds.">
+  <meta property="og:description" content="GTM Engineer. Signal → routing → CRM → learning. Cortex: $1.57M across 17 builds.">
   <meta property="og:image" content="https://josephdeville.com/assets/hermes.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="/favicon.ico" sizes="32x32">
@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/css/site.css?v=sys8">
+  <link rel="stylesheet" href="/css/site.css?v=sys9">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -29,7 +29,7 @@
     </a>
     <nav class="site-nav" aria-label="Primary">
       <ul>
-        <li><a href="#loop">System</a></li>
+        <li><a href="#loop">How it works</a></li>
         <li><a href="#skills">Skills</a></li>
         <li><a href="#work">Proof</a></li>
         <li><a href="/case-studies/">Case studies</a></li>
@@ -45,11 +45,11 @@
     <div class="wrap">
       <section class="hero">
         <div>
-          <p class="kicker">GTM Engineer · Houston · Remote</p>
-          <h1>I design the GTM system <em>as a closed loop.</em></h1>
-          <p class="lede">Signal in. Next action out. Evidence back in. A BDR never starts from a static list — they start from a scored account, a Slack ping, one owner, and a sentence that still carries the trigger.</p>
+          <p class="kicker">Joseph DeVille · Houston · Remote</p>
+          <h1>GTM Engineer</h1>
+          <p class="lede">I build the system that takes a buying signal, routes it to the right person, writes it into CRM, and learns from what happened next.</p>
           <div class="hero-actions">
-            <a class="btn btn-orange" href="#loop">See the system</a>
+            <a class="btn btn-orange" href="#loop">How it works</a>
             <a class="btn" href="/JosephDeville-Resume.pdf" download="JosephDeville-Resume.pdf">Resume PDF</a>
           </div>
         </div>
@@ -67,7 +67,7 @@
         </div>
         <div>
           <strong>10k+</strong>
-          <span>Leads scored via waterfalls</span>
+          <span>Leads scored · Cortex</span>
         </div>
         <div>
           <strong>40%</strong>
@@ -77,35 +77,58 @@
 
       <section id="loop" class="section machine">
         <span id="systems" hidden></span>
-        <p class="kicker">The system</p>
-        <h2>Four layers. One closed loop.</h2>
-        <p class="section-lead">GTM engineering is systems work: inputs, control, state, feedback. Sense what moved. Route the next action. Record one owner. Learn from evidence. Tomorrow’s list is yesterday’s Gong. Lumenwell Labs is the synthetic sample — Cortex ran this loop for BDRs every morning.</p>
+        <p class="kicker">How it works</p>
+        <h2>A list goes stale the moment you export it.</h2>
+        <p class="section-lead">This loop is the replacement. Notice who became a fit. Send it to the right rep. Write one owner in CRM. Check what the call actually showed, so tomorrow’s list is better than today’s. Click a box to open the build. Company names below are sample data — Cortex ran this every morning.</p>
 
-        <div class="sys-loop" role="img" aria-label="Closed GTM loop. Sense feeds Route, Route feeds Record, Record feeds Learn, Learn writes back into Sense.">
+        <ol class="sys-story">
+          <li>
+            <span>1</span>
+            <strong>Signal</strong>
+            Who just became a fit
+          </li>
+          <li>
+            <span>2</span>
+            <strong>Routing</strong>
+            Who should work it
+          </li>
+          <li>
+            <span>3</span>
+            <strong>CRM</strong>
+            Write one owner
+          </li>
+          <li>
+            <span>4</span>
+            <strong>Learning</strong>
+            What actually happened
+          </li>
+        </ol>
+
+        <div class="sys-loop" role="img" aria-label="Four-step GTM loop. Sense finds who moved. Route hands it to a rep. Record writes one CRM owner. Learn checks what the call showed, then feeds the next list.">
           <a class="sys-node sense" href="#layer-sense">
             <span>Sense</span>
-            <strong>Inputs</strong>
-            <small>Signal → scored list</small>
+            <strong>Find who moved</strong>
+            <small>Hiring, stack, funding → a list</small>
           </a>
           <span class="sys-arr east" aria-hidden="true">→</span>
           <a class="sys-node route" href="#layer-route">
             <span>Route</span>
-            <strong>Control</strong>
-            <small>Alert → gate</small>
+            <strong>Hand it to a rep</strong>
+            <small>Slack ping, then a pass/fail gate</small>
           </a>
           <span class="sys-arr south" aria-hidden="true">↓</span>
           <span class="sys-hub" aria-hidden="true">↻</span>
           <span class="sys-arr north" aria-hidden="true">↑</span>
           <a class="sys-node learn" href="#layer-learn">
             <span>Learn</span>
-            <strong>Feedback</strong>
-            <small>Gong → next score</small>
+            <strong>Check the story</strong>
+            <small>Call vs CRM, then prep</small>
           </a>
           <span class="sys-arr west" aria-hidden="true">←</span>
           <a class="sys-node record" href="#layer-record">
             <span>Record</span>
-            <strong>State</strong>
-            <small>One CRM owner</small>
+            <strong>Write it once</strong>
+            <small>One Salesforce / HubSpot owner</small>
           </a>
         </div>
 
@@ -113,7 +136,7 @@
           <div class="sys-col" id="layer-sense">
             <header class="sys-col-h sense">
               <span>Sense</span>
-              <strong>Inputs</strong>
+              <strong>Find who moved</strong>
             </header>
             <article class="cell" id="step-lists">
               <header class="cell-head">
@@ -153,7 +176,7 @@
           <div class="sys-col" id="layer-route">
             <header class="sys-col-h route">
               <span>Route</span>
-              <strong>Control</strong>
+              <strong>Hand it to a rep</strong>
             </header>
             <a class="cell" id="step-slack" href="/demo/slack-assistant/" target="_blank" rel="noopener">
               <header class="cell-head">
@@ -212,7 +235,7 @@
           <div class="sys-col" id="layer-record">
             <header class="sys-col-h record">
               <span>Record</span>
-              <strong>State</strong>
+              <strong>Write it once</strong>
             </header>
             <a class="cell" id="step-crm" href="https://dnsfilter-gtm-health-console.vercel.app/" target="_blank" rel="noopener">
               <header class="cell-head">
@@ -241,7 +264,7 @@
           <div class="sys-col" id="layer-learn">
             <header class="sys-col-h learn">
               <span>Learn</span>
-              <strong>Feedback</strong>
+              <strong>Check the story</strong>
             </header>
             <a class="cell" id="step-report" href="https://forecast-evidence-engine.vercel.app/" target="_blank" rel="noopener">
               <header class="cell-head">
@@ -386,7 +409,7 @@
         Joseph DeVille · Houston, TX
       </a>
       <nav aria-label="Footer">
-        <a href="#loop">System</a>
+        <a href="#loop">How it works</a>
         <a href="#skills">Skills</a>
         <a href="#work">Proof</a>
         <a href="/case-studies/">Case studies</a>
