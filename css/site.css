@@ -150,14 +150,14 @@ p, li { text-wrap: pretty; }
 }
 .hero {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(10rem, 0.55fr);
-  gap: 2.2rem;
+  grid-template-columns: minmax(0, 1.5fr) minmax(8rem, 0.4fr);
+  gap: 1.6rem;
   align-items: center;
-  padding: 2.6rem 0 1.8rem;
+  padding: 1.35rem 0 1.1rem;
 }
 .hero h1 {
   margin: 0;
-  font-size: clamp(2.2rem, 5.2vw, 3.7rem);
+  font-size: clamp(1.9rem, 4.2vw, 2.85rem);
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 1;
@@ -169,14 +169,14 @@ p, li { text-wrap: pretty; }
   color: var(--orange);
 }
 .lede {
-  margin: 1rem 0 0;
-  font-size: 1.08rem;
+  margin: 0.55rem 0 0;
+  font-size: 1.05rem;
   color: var(--muted);
   max-width: 38rem;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.25rem; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 0.9rem; }
 .hero-shot {
-  width: min(100%, 16.5rem);
+  width: min(100%, 11.5rem);
   aspect-ratio: 1;
   object-fit: cover;
   border-radius: 50%;
@@ -215,6 +215,7 @@ p, li { text-wrap: pretty; }
 }
 
 .section { padding: 3.1rem 0; }
+.section.builds { padding-top: 1.35rem; padding-bottom: 2.2rem; }
 .section h2, .page-hero h1 {
   margin: 0;
   font-size: clamp(1.7rem, 3.4vw, 2.55rem);
@@ -260,8 +261,7 @@ p, li { text-wrap: pretty; }
   letter-spacing: -0.02em;
 }
 
-#loop, #skills, #work, #path, #about, #contact, #experience,
-#layer-sense, #layer-route, #layer-record, #layer-learn,
+#loop, #skills, #builds, #work, #path, #about, #contact, #experience,
 #step-lists, #step-slack, #step-routing, #step-crm, #step-report, #step-prep {
   scroll-margin-top: 4.5rem;
 }
@@ -383,6 +383,11 @@ p, li { text-wrap: pretty; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.95rem;
 }
+.board > li {
+  min-width: 0;
+  display: flex;
+}
+.board .cell { width: 100%; }
 .cell {
   display: flex;
   flex-direction: column;
