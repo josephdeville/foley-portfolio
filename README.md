@@ -1,6 +1,6 @@
 # Joseph DeVille — GTM Engineering Portfolio
 
-Live site: **[josephdeville.com](https://josephdeville.com)** · Interactive walkthrough: **[/demo](https://josephdeville.com/demo/)** · Case studies: **[/case-studies](https://josephdeville.com/case-studies/)**
+Live site: **[josephdeville.com](https://josephdeville.com)** · Start at **[the GTM loop](https://josephdeville.com/#loop)** · Research walkthrough: **[/demo](https://josephdeville.com/demo/)** · Case studies: **[/case-studies](https://josephdeville.com/case-studies/)**
 
 Former IT and cloud admin turned GTM engineer with 8+ years across B2B SaaS (SDR, CRM admin, RevOps, GTM engineer). I build the systems reps and marketers actually use: signal feeds, scoring, routing, enrichment agents, personalized outbound, and deliverability infrastructure, measured against pipeline and conversion.
 
@@ -19,7 +19,7 @@ At **Cortex** I was the first in-house GTM engineer (**17 shipped builds**), wit
 | # | Build | Outcome | Links |
 |---|-------|---------|-------|
 | 1 | **Deep Research + Hermes** — calendar-booking trigger → research packet → persona/close plan → learning outbound | Part of **$1.57M** pipeline influence; pre-call brief in Slack ~30 min before the meeting | **[Interactive demo](./demo/index.html)** · [Case study](./case-studies/01-cortex-deep-research-agent.md) |
-| 2 | **Signal list building** — Clay waterfalls, daily signal scoring, Salesforce suppression & routing | **10,000+** leads scored; replaced static Salesforce queues | [Case study](./case-studies/02-cortex-signal-driven-bdr-feed.md) · [Gallery card](https://josephdeville.com/#work) |
+| 2 | **Signal list building** — Clay waterfalls, daily signal scoring, Salesforce suppression & routing | **10,000+** leads scored; replaced static Salesforce queues | [Case study](./case-studies/02-cortex-signal-driven-bdr-feed.md) · [The loop](https://josephdeville.com/#loop) |
 | 2a | **Slack agents** — Hermes Cortex App Home, request modals, morning/evening nudges | Production Cortex pattern; static thread preview | **[Walkthrough](./demo/slack-assistant/index.html)** |
 | 2b | **Lead routing** — suppress CRM conflicts, pick owner, write Salesforce + HubSpot queues | Production Cortex pattern; static walkthrough | **[Walkthrough](./demo/lead-routing/index.html)** |
 | 2c | **Salesforce + HubSpot** — Clay waterfall write-back into both CRMs (no public HubSpot agent repo) | Production Cortex / Crux / Rainforest pattern | **[Walkthrough](./demo/crm/index.html)** |
