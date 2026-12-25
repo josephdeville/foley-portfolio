@@ -534,7 +534,8 @@ p, li { text-wrap: pretty; }
 }
 .sheet-row:last-child { border-bottom: 0; }
 .sheet-row.hot { background: rgba(243, 100, 5, 0.12); }
-.sheet-row > a:first-child {
+.sheet-row > a:first-child,
+.sheet-row > span:first-child {
   display: flex;
   align-items: center;
   gap: 0.45rem;
